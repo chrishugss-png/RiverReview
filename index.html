@@ -1,0 +1,903 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The River Review</title>
+<meta name="claude:search" content="A clickable concept for an AI-native news app called The River Review, Agentic Edition. The front page is a light, minimal chat with three suggested picks and a vertical 60-second video feed like Reels: the reader types or speaks where they are and what they are after, and the edition answers with the right stories in the right formats. Each story can be read, heard, listened to as a two-voice podcast, explored as an infographic or interactive chart, watched as a short or long video, or played as a game. Desks answer approved FAQs by text, voice or presence, each citing the article and paragraph it came from.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a serious weekly news app, editorial and calm, with one bold idea
+   IDEA a news magazine whose every story is one source rendered in eight formats, recomposed for the reader's moment
+   PICTURE the story stage: the chosen format drawn large (chart, explainer film, podcast transcript, diagram)
+   COLOUR white ground, ink, deep river-blue masthead, river teal for data, vermilion for the agentic accent
+   TYPE Inter throughout, tight tracking on display sizes, matching chrishuggins.com
+   LAYOUT laptop: masthead band, moment bar, cover story wide with its live lead format beside it, story grid below; phone: stacked, format chips scroll */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f0f12);--ink:light-dark(#1a1a1a,#f5f5f5);--muted:light-dark(#5c5c63,#a3a3ab);--rule:light-dark(#e5e5e5,#2a2a33);
+--paper:light-dark(#fafafa,#1a1a22);--paper2:light-dark(#efeff2,#24242e);--deep:#0a1033;--deepink:#f5f5f5;
+--river:light-dark(#0019a5,#6f86ff);--riverpale:light-dark(#e5eaff,#141b40);--flame:light-dark(#e3120b,#ff4d4d);--flamepale:light-dark(#ffe5ea,#3a1212);--purple:#ff1493;--good:light-dark(#1f8f45,#30d158);
+--grad:linear-gradient(120deg,#e3120b 0%,#ff1493 48%,#0019a5 100%);--r:22px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-rr=light]{color-scheme:light}:root[data-rr=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.serif{font-family:Inter,system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--river)}
+.mast{background:var(--bg);border-top:4px solid #e3120b;border-bottom:1px solid var(--rule);color:var(--ink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.mast .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:14px}
+.logo{font:700 24px/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;background:none;border:0;padding:0;color:inherit;text-align:left}
+.logo small{display:block;font:600 12px/1.4 Inter,sans-serif;letter-spacing:0;margin-top:5px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mast nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.mbtn{background:transparent;border:1px solid var(--rule);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:14px}
+.mbtn:hover{background:var(--paper)}
+.mbtn.theme{display:inline-flex;gap:7px;align-items:center;min-height:36px}
+.mbtn.theme svg{width:16px;height:16px;flex:none}
+.concept{background:var(--paper);border-bottom:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.concept .wrap{padding-block:7px}
+.moment{border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}
+.moment .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-block:10px}
+.moment b{font-size:14px;font-weight:600;margin-right:4px}
+.chip{border:1px solid var(--rule);background:var(--bg);border-radius:999px;padding:7px 13px;font-size:14px;min-height:36px;white-space:nowrap}
+.chip:hover{border-color:var(--river)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.why{font-size:13px;color:var(--muted);flex:1 1 260px}
+.why strong{color:var(--flame);font-weight:600}
+.opt{display:flex;gap:6px;margin-left:auto}
+main{padding-block:28px 64px}
+.sec{font:600 13px/1 Inter,sans-serif;color:var(--flame);margin:0 0 10px}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;letter-spacing:-.03em;margin:0}
+.cover{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start;padding-bottom:30px;border-bottom:2px solid var(--ink)}
+.cover h1{font-size:clamp(34px,4.6vw,52px);line-height:1.04;font-weight:600}
+.rubric{font:400 20px/1.4 Inter,system-ui,sans-serif;color:var(--muted);margin:14px 0 18px}
+.fly{font:600 14px/1.2 Inter,sans-serif;color:var(--river);margin-bottom:8px}
+.fmtrow{display:flex;gap:6px;flex-wrap:wrap}
+.fmt{font-size:13px;border:1px solid var(--rule);border-radius:999px;padding:5px 9px;background:var(--bg);white-space:nowrap}
+.fmt.lead{background:var(--river);border-color:var(--river);color:#fff}
+.fmt:hover{border-color:var(--river)}
+.open{margin-top:18px;background:var(--flame);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:500;font-size:16px}
+.lead-stage{min-height:360px}
+.stagecap{font-size:13px;color:var(--muted);margin-top:8px}
+.grid{display:grid;gap:28px 32px;margin-top:30px}
+.grid.desk{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.grid.commute,.grid.glance{grid-template-columns:minmax(0,1fr)}
+.grid.evening{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+.card{border-top:1px solid var(--rule);padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:25px;line-height:1.12;font-weight:600}
+.card h3 button{all:unset;cursor:pointer}
+.card h3 button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.card p{margin:0;font:400 17px/1.45 Inter,system-ui,sans-serif;color:var(--muted)}
+.kf{display:flex;align-items:baseline;gap:10px;background:var(--paper);border-radius:8px;padding:12px 14px}
+.kf b{font:600 34px/1 Inter,system-ui,sans-serif;color:var(--river);white-space:nowrap}
+.kf span{font-size:14px;color:var(--muted)}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;border-top:1px solid var(--rule);padding:14px 0}
+.row h3{font-size:22px;line-height:1.15}
+.row h3 button{all:unset;cursor:pointer}
+.row .meta{font-size:13px;color:var(--muted);margin-top:3px}
+.play{width:48px;height:48px;border-radius:50%;border:0;background:var(--river);color:#fff;display:grid;place-items:center;flex:none}
+.play svg{width:20px;height:20px}
+.brief{font:400 16px/1.45 Inter,system-ui,sans-serif;margin:4px 0 0;padding-left:18px;color:var(--ink)}
+.vtile{position:relative;border-radius:18px;overflow:hidden;background:var(--deep);aspect-ratio:16/9;color:#fff;display:flex;align-items:flex-end;border:0;padding:0;text-align:left;width:100%}
+.vtile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.vtile .vt{position:relative;padding:16px;background:linear-gradient(transparent,#000a);width:100%;font:600 22px/1.15 Inter,system-ui,sans-serif}
+.vtile .vt small{display:block;font:500 13px Inter,sans-serif;color:#ffd2c4;margin-bottom:4px}
+.vtile .scenechip{position:absolute;inset:0;display:grid;place-items:center}
+.playall{display:flex;gap:14px;align-items:center;background:var(--deep);color:var(--deepink);border-radius:18px;padding:16px 18px;margin-top:28px}
+.playall b{font:600 22px/1.2 Inter,system-ui,sans-serif}
+.playall span{font-size:14px;opacity:.8}
+/* story */
+.story{max-width:1240px}
+.back{background:none;border:0;padding:0;color:var(--river);font-weight:600;margin-bottom:18px}
+.shead{display:grid;grid-template-columns:minmax(0,1fr);max-width:860px}
+.shead h1{font-size:clamp(34px,5vw,52px);line-height:1.04;font-weight:600}
+.prov{font-size:13px;color:var(--muted);margin-top:2px}
+.fbar{position:sticky;top:57px;z-index:15;background:var(--bg);border-block:1px solid var(--rule);margin:22px 0 26px;overflow-x:auto;scrollbar-width:none}
+.fbar::-webkit-scrollbar{display:none}
+.fbar .in{display:flex;gap:4px;padding:8px 0;width:max-content}
+.ftab{border:0;background:none;padding:9px 13px;border-radius:7px;font-size:15px;font-weight:500;display:flex;gap:7px;align-items:center;white-space:nowrap}
+.ftab svg{width:17px;height:17px;flex:none}
+.ftab:hover{background:var(--paper)}
+.ftab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.ftab{border-radius:999px!important}
+.ftab .dot{width:6px;height:6px;border-radius:50%;background:var(--flame)}
+.stage{min-height:420px}
+.composed{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:-12px 0 18px}
+.composed i{font-style:normal;background:var(--flamepale);color:var(--flame);border-radius:4px;padding:2px 7px;font-weight:600}
+/* read */
+.read{display:grid;grid-template-columns:minmax(0,680px) minmax(0,1fr);gap:48px}
+.read .body p{font:400 18px/1.7 Inter,system-ui,sans-serif;margin:0 0 1.05em}
+.read .body p:first-child::first-letter{float:left;font:700 64px/.8 Inter,system-ui,sans-serif;margin:6px 10px 0 0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.read .body p:last-child::after{content:" ■";color:var(--flame);font-size:.8em}
+body.large .read .body p{font-size:22px}
+.side{display:flex;flex-direction:column;gap:18px;position:sticky;top:130px;align-self:start}
+.box{background:var(--paper);border-radius:18px;padding:16px 18px}
+.box h4{margin:0 0 8px;font:600 14px Inter,sans-serif}
+.box ul{margin:0;padding-left:18px;font:400 16px/1.45 Inter,system-ui,sans-serif}
+.box li{margin-bottom:6px}
+.src{font-size:14px;line-height:1.5}
+.src a{overflow-wrap:anywhere}
+.depth{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+/* players */
+.player{background:var(--deep);color:var(--deepink);border-radius:var(--r);padding:22px;display:grid;gap:18px}
+.ptop{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bigplay{width:64px;height:64px;border-radius:50%;border:0;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+.bigplay svg{width:26px;height:26px}
+.ptitle{font:600 24px/1.15 Inter,system-ui,sans-serif}
+.psub{font-size:14px;opacity:.75}
+.rate{margin-left:auto;display:flex;gap:4px}
+.rate button{background:#ffffff14;border:1px solid #ffffff2a;color:var(--deepink);border-radius:6px;padding:5px 9px;font-size:13px}
+.rate button[aria-pressed=true]{background:var(--deepink);color:var(--deep)}
+.wave{height:46px;display:flex;align-items:center;gap:3px}
+.wave i{flex:1;background:#ffffff33;border-radius:2px;height:20%}
+.wave.on i{animation:w 1s ease-in-out infinite alternate}
+.wave i.done{background:var(--flame)}
+@keyframes w{to{height:90%}}
+.transcript{background:var(--bg);color:var(--ink);border-radius:18px;padding:18px 20px;max-height:430px;overflow:auto}
+.transcript p{font:400 18px/1.55 Inter,system-ui,sans-serif;margin:0 0 .8em;padding:4px 8px;border-radius:6px;transition:background .3s}
+.transcript p.on{background:var(--riverpale)}
+.line{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:8px;border-radius:8px}
+.line b{font:600 13px Inter,sans-serif;color:var(--river);padding-top:4px}
+.line.g b{color:var(--flame)}
+.line span{font:400 18px/1.5 Inter,system-ui,sans-serif}
+.line.on{background:var(--riverpale)}
+.note{font-size:13px;color:var(--muted)}
+.player .note{color:#c9d6dc}
+/* film */
+.film{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--deep);color:#fff}
+.film video{width:100%;height:100%;display:block;background:#000}
+.scene{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:4%;padding:6% 7%;opacity:0;transition:opacity .6s}
+.scene.on{opacity:1}
+.scene .k{font:600 clamp(11px,1.4vw,15px) Inter,sans-serif;color:#ff8fa3;margin-bottom:10px}
+.scene .t{font:600 clamp(22px,3.6vw,46px)/1.05 Inter,system-ui,sans-serif;letter-spacing:-.02em}
+.scene .art svg{width:100%;height:auto;max-height:80%}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:10px 16px 14px;background:linear-gradient(transparent,#000c);font-size:clamp(12px,1.5vw,16px);text-align:center}
+.fctl{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;align-items:center}
+.fctl .bar{flex:1;height:4px;background:#ffffff33;border-radius:2px;overflow:hidden}
+.fctl .bar i{display:block;height:100%;width:0;background:var(--flame)}
+.fctl button{background:#0008;border:0;color:#fff;border-radius:6px;padding:6px 10px;font-size:13px}
+.tag{font-size:12px;background:#ffffff1f;border-radius:4px;padding:3px 7px}
+.filmstart{position:absolute;inset:0;display:grid;place-items:center;background:#0006;border:0;color:#fff}
+.filmstart span{display:flex;gap:10px;align-items:center;background:var(--flame);padding:14px 22px;border-radius:999px;font-weight:600}
+/* charts & info */
+.stage,.lead-stage,.mstage{container-type:inline-size}
+.chatcol{max-width:860px;margin:0 auto;padding-bottom:120px}
+.bot-msg{padding:26px 0 28px;container-type:inline-size}
+.bot-msg .who{font:600 13px Inter,sans-serif;margin-bottom:8px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}
+.mlead{font:400 20px/1.45 Inter,system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 16px}
+.mlead b{font-weight:600}
+.me-msg{display:flex;justify-content:flex-end;padding:22px 0 0;scroll-margin-top:16px}
+.me-msg span{background:var(--river);color:#fff;border-radius:18px 18px 4px 18px;padding:11px 16px;max-width:80%;font-size:16px}
+.mcard{border:1px solid var(--rule);border-radius:var(--r);padding:18px 20px;background:var(--bg)}
+.mhead{font-size:30px;line-height:1.08;font-weight:600;margin:4px 0 6px}
+.mhead button{all:unset;cursor:pointer}
+.mhead button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.mrub{font:400 18px/1.45 Inter,system-ui,sans-serif;color:var(--muted);margin:0 0 14px}
+.mstage{margin:6px 0 16px}
+.mfoot{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.qchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hero{padding:22px 24px}
+.hero .mhead{font-size:clamp(30px,4vw,40px)}
+.hbrief{margin:0 0 18px;padding-left:20px;font:400 18px/1.5 Inter,system-ui,sans-serif}
+.hbrief li{margin-bottom:4px}
+.open svg{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.mstage .transcript{max-height:240px}
+.qchips .chip{font-size:14px}
+.composer{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--rule);padding:12px max(4vw,16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px))}
+.cin{max-width:860px;margin:0 auto;display:flex;gap:8px;align-items:center;border:2px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--grad) border-box;box-shadow:0 14px 40px -12px #e3120b66,0 8px 28px -14px #0019a580;border-radius:999px;padding:5px 5px 5px 18px}
+.cin:focus-within{box-shadow:0 0 0 5px #ff149326,0 14px 40px -12px #e3120b66,0 8px 28px -14px #0019a580}
+.cin input::placeholder{color:var(--ink);opacity:.6}
+.cin input{flex:1;border:0;outline:0;background:transparent;color:var(--ink);font:16px Inter,sans-serif;min-height:40px}
+.send{width:42px;height:42px;border-radius:50%;border:0;background:var(--flame);color:#fff;display:grid;place-items:center;flex:none}
+.send svg,.mic svg{width:20px;height:20px}
+.mic{width:42px;height:42px;border-radius:50%;border:0;background:var(--paper2);color:var(--ink);display:grid;place-items:center;flex:none}
+.mic.on{background:var(--grad);color:#fff;animation:pulse 1.4s ease-in-out infinite}
+.mic.kb{background:var(--grad);color:#fff}
+.cnote b{color:var(--ink);font-weight:600}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #ff149333}}
+body.home{background:var(--bg)}
+body.home footer{display:none}
+.greet{position:relative;padding:clamp(4px,1.5vw,16px) 0 4px}
+body.home main{padding-top:12px}
+.greet::before{content:"";position:absolute;inset:-40px -20vw auto;height:420px;background:radial-gradient(40% 60% at 25% 10%,#e3120b1c,transparent 70%),radial-gradient(40% 60% at 75% 15%,#0019a524,transparent 70%),radial-gradient(30% 50% at 55% 60%,#ff149314,transparent 70%);pointer-events:none;z-index:-1}
+.greet h1{font:700 clamp(44px,7vw,80px)/1 Inter,system-ui,sans-serif;letter-spacing:-.045em;margin:0 0 10px}
+.gsub{font:400 clamp(19px,2.2vw,24px)/1.4 Inter,system-ui,sans-serif;color:var(--muted);margin:0 0 16px;max-width:720px;letter-spacing:-.01em}
+.gm{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.plabel{font:600 14px Inter,sans-serif;color:var(--muted);margin-bottom:12px}
+.gsub .hl{font-weight:600;color:var(--ink);background:linear-gradient(transparent 58%,color-mix(in srgb,var(--flame) 22%,transparent) 58%);padding:0 2px;border-radius:2px}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pick{display:flex;flex-direction:column;gap:12px;text-align:left;background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:12px 12px 16px;transition:transform .2s,border-color .2s}
+.pick:hover{transform:translateY(-2px);border-color:#e3120b80}
+.part{display:block;border-radius:16px;background:radial-gradient(80% 90% at 15% 0%,#ff149366,transparent 60%),linear-gradient(135deg,#0019a5,#0a1033);aspect-ratio:16/10;overflow:hidden;display:grid;place-items:center}
+.part svg{width:70%;height:auto}
+.ptxt{display:grid;gap:6px;padding:0 4px}
+.ptxt b{font:600 17px/1.25 Inter,sans-serif;letter-spacing:-.015em}
+.ptxt small{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--river)}
+.ptxt small svg{width:15px;height:15px;flex:none}
+.bot-msg .picks{margin-top:4px}
+.feedrow{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;text-align:left;background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px;color:var(--ink)}
+.feedrow:hover{border-color:#e3120b80}
+a.feedrow,a.feedrow:hover,a.feedrow *{text-decoration:none}
+a.feedrow{color:var(--ink)}
+.fthumbs{display:flex}
+.fthumbs i{width:38px;height:56px;border-radius:10px;background:linear-gradient(160deg,#ff1493aa,#0019a5 60%,#0a1033);border:2px solid var(--paper);margin-left:-10px;display:grid;place-items:center;overflow:hidden}
+.fthumbs i:first-child{margin-left:0}
+.fthumbs svg{width:34px;height:auto}
+.ftxt{display:grid;gap:2px;flex:1}
+.ftxt b{font:600 17px Inter,sans-serif;letter-spacing:-.015em}
+.ftxt small{font-size:13px;color:var(--muted)}
+.fgo{width:40px;height:40px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+.fgo svg{width:16px;height:16px}
+.feed{position:fixed;inset:0;z-index:80;background:#000;color:#fff;color-scheme:dark}
+.fscroll{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.fscroll::-webkit-scrollbar{display:none}
+.fslide{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;padding:calc(56px + env(safe-area-inset-top,0px)) 0 calc(16px + env(safe-area-inset-bottom,0px))}
+.fframe{position:relative;height:100%;aspect-ratio:9/16;max-width:100vw;overflow:hidden;border-radius:24px;background:radial-gradient(70% 45% at 50% 22%,#0019a588,transparent 70%),radial-gradient(60% 40% at 30% 60%,#ff149333,transparent 70%),radial-gradient(60% 40% at 75% 85%,#e3120b40,transparent 70%),#0b0b0d;cursor:pointer}
+.fframe video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 50%}
+.isvid::after{content:"";position:absolute;inset:auto 0 0;height:48%;background:linear-gradient(transparent,#000d);pointer-events:none}
+.fscene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:14% 9% 42%;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.fscene.on{opacity:1;transform:none}
+.fart{display:grid;place-items:center;margin-bottom:22px}
+.fart svg{width:78%;height:auto}
+.fk{font:600 14px Inter,sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;margin-bottom:8px}
+.ft{font:700 clamp(24px,3.6vh,34px)/1.1 Inter,sans-serif;letter-spacing:-.03em}
+.fbars{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:2}
+.fbars i{flex:1;height:3px;border-radius:2px;background:#ffffff40;overflow:hidden}
+.fbars b{display:block;height:100%;width:0;background:#fff}
+.fmeta{position:absolute;left:0;right:64px;bottom:0;padding:18px 18px 22px;z-index:2}
+.fsec{font-size:12px;color:#c7c7cc;margin-bottom:4px}
+.fhead{font:700 21px/1.15 Inter,sans-serif;letter-spacing:-.02em;margin-bottom:6px}
+.fcap{font-size:14px;line-height:1.4;color:#e5e5ea}
+.frail{position:absolute;right:8px;bottom:22px;display:grid;gap:14px;z-index:3}
+.frail button{display:grid;justify-items:center;gap:3px;background:none;border:0;color:#fff;font-size:11px}
+.frail svg{width:44px;height:44px;padding:11px;border-radius:50%;background:#ffffff26;backdrop-filter:blur(6px)}
+.fstart{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#0006;border:0;color:#fff}
+.fstart span{display:flex;gap:10px;align-items:center;background:var(--grad);padding:14px 22px;border-radius:999px;font-weight:600;font-size:16px}
+.fstart svg{width:16px;height:16px}
+.ftop{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(#000,#0000)}
+.ftop b{font:700 17px Inter,sans-serif;letter-spacing:-.02em}
+.ftop span{font-size:13px;color:#a1a1a6;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ftop button{background:#ffffff1f;border:0;color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;white-space:nowrap}
+.fnav{position:absolute;right:max(24px,calc(50% - 360px));top:50%;transform:translateY(-50%);display:grid;gap:10px;z-index:4}
+.fnav button{width:48px;height:48px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-size:20px}
+@media(max-width:700px){.fnav{display:none}.fslide{padding:0}.fframe{border-radius:0;width:100%;height:100%;aspect-ratio:auto}.ftop span{display:none}.ftop b{flex:1}}
+
+.playall b{font:600 18px/1.2 Inter,sans-serif}
+@media(max-width:600px){.picks{grid-template-columns:minmax(0,1fr);gap:8px}.pick{flex-direction:row;align-items:center;padding:8px;gap:12px}.part{width:84px;aspect-ratio:1;flex:none}.part svg{width:88%}.ptxt b{font-size:16px}.gm{margin-bottom:18px;flex-wrap:nowrap;gap:6px}.gm .chip{flex:1 1 auto;padding:7px 8px;font-size:clamp(12px,3.4vw,14px);text-align:center;letter-spacing:-.01em}}
+.cnote{max-width:860px;margin:6px auto 0;font-size:12px;color:var(--muted);text-align:center}
+body:has(.composer) footer{display:none}
+
+.fig{position:relative;min-height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Inter,sans-serif}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:32px}
+.ctitle{font:600 26px/1.15 Inter,system-ui,sans-serif;margin:0 0 4px}
+.csub{color:var(--muted);font-size:15px;margin:0 0 16px}
+.ctl{display:grid;gap:16px;align-content:start}
+.ctl label{display:grid;gap:4px;font-size:14px}
+.ctl label span{display:flex;justify-content:space-between}
+.ctl output{font-weight:700;color:var(--river)}
+input[type=range]{width:100%;accent-color:var(--river);height:28px}
+.big{font:600 clamp(40px,6vw,64px)/1 Inter,system-ui,sans-serif;color:var(--river)}
+.hbar{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 64px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.hbar .tr{height:26px;background:var(--paper);border-radius:4px;overflow:hidden}
+.hbar .tr i{display:block;height:100%;background:var(--river);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.hbar.hi .tr i{background:var(--flame)}
+.hbar b{font-variant-numeric:tabular-nums;text-align:right}
+.hbar span{font-size:15px}
+.units{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;max-width:560px}
+.units i{aspect-ratio:1;border-radius:3px;background:var(--paper2)}
+.units i.f{background:var(--flame)}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.phone{border:10px solid var(--ink);border-radius:30px;padding:16px 14px;background:var(--bg);min-height:430px;display:flex;flex-direction:column;gap:10px;max-width:340px;width:100%;margin:0 auto}
+.phone h5{margin:0 0 4px;font:600 13px Inter,sans-serif;color:var(--muted);text-align:center}
+.bub{background:var(--paper);border-radius:18px 12px 12px 3px;padding:10px 12px;font-size:14px;line-height:1.45;max-width:92%}
+.bub.me{align-self:flex-end;background:var(--river);color:#fff;border-radius:18px 12px 3px 12px}
+.pc{border:1px solid var(--rule);border-radius:18px;padding:10px 12px;font-size:14px}
+.pc b{display:block;font-size:15px}
+.pc .p{font:600 22px Inter,system-ui,sans-serif;color:var(--river)}
+.qr{display:flex;gap:6px;flex-wrap:wrap}
+.qr span{border:1px solid var(--river);color:var(--river);border-radius:999px;padding:5px 10px;font-size:13px}
+.steps{display:flex;gap:4px}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--paper2)}
+.steps i.d{background:var(--good)}
+.lock{font-size:12px;color:var(--good);display:flex;gap:6px;align-items:center}
+.flow{display:grid;gap:10px}
+.flowrow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.num{width:44px;height:44px;border-radius:50%;background:var(--river);color:#fff;display:grid;place-items:center;font:600 18px Inter,system-ui,sans-serif}
+.num.f{background:var(--flame)}
+.flowrow h5{margin:2px 0 2px;font:600 17px Inter,sans-serif}
+.flowrow p{margin:0;font-size:15px;color:var(--muted)}
+.fork{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:6px 0 0 58px}
+.fork div{background:var(--paper);border-radius:8px;padding:10px 12px;font-size:14px}
+.fork div b{display:block;color:var(--flame);font-size:13px}
+.eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.eqc{border:1px solid var(--rule);border-radius:18px;padding:18px}
+.eqc h5{margin:0 0 12px;font:600 15px Inter,sans-serif;color:var(--river)}
+.frac{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
+.frac .n{border-bottom:2px solid var(--ink);padding-bottom:6px;text-align:center;font-weight:600}
+.frac .d{padding-top:6px;text-align:center;color:var(--muted)}
+.frac .lhs{font:600 18px Inter,system-ui,sans-serif;grid-row:span 2}
+/* quiz */
+.quiz{max-width:720px;display:grid;gap:22px}
+.gpts{margin:0;font-size:15px;color:var(--muted)}.gpts b{font-size:22px;color:var(--flame);margin-right:4px}
+.q h4{font:600 22px/1.25 Inter,system-ui,sans-serif;margin:0 0 10px}
+.q button{display:block;width:100%;text-align:left;border:1px solid var(--rule);background:var(--bg);border-radius:8px;padding:12px 14px;margin-bottom:8px;font-size:16px}
+.q button:hover{border-color:var(--river)}
+.q button.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--bg))}
+.q button.no{border-color:var(--flame);background:var(--flamepale)}
+.q .ex{font-size:15px;color:var(--muted)}
+/* drawers */
+.drawer{position:fixed;inset:0;z-index:50;display:flex;justify-content:flex-end;background:#0008}
+.drawer .in{background:var(--bg);width:min(720px,100%);height:100%;overflow:auto;padding:24px max(4vw,18px) 48px;padding-top:calc(24px + env(safe-area-inset-top,0px))}
+.drawer h2{font-size:34px;line-height:1.1;margin-bottom:8px}
+.x{float:right;border:1px solid var(--rule);background:none;border-radius:8px;padding:6px 12px}
+.arch{display:grid;gap:10px;margin:18px 0}
+.layer{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;border-left:4px solid var(--river);background:var(--paper);border-radius:0 10px 10px 0;padding:12px 14px}
+.layer.f{border-color:var(--flame)}
+.layer b{font:600 15px Inter,sans-serif}
+.layer p{margin:0;font-size:14px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:14px 0}
+.tile{background:var(--paper);border-radius:18px;padding:14px}
+.tile b{display:block;font:600 34px/1 Inter,system-ui,sans-serif;color:var(--river)}
+.tile span{font-size:13px;color:var(--muted)}
+footer{border-top:2px solid var(--ink);padding-block:22px 40px;font-size:14px;color:var(--muted)}
+@media(max-width:900px){.cover,.read,.panel{grid-template-columns:minmax(0,1fr)}.side{position:static}.compare{grid-template-columns:minmax(0,1fr)}.scene{grid-template-columns:minmax(0,1fr);text-align:left}.scene .art{display:none}}
+@media(max-width:600px){.logo{font-size:25px}.mast nav{margin-left:0}.opt{margin-left:0}.hbar{grid-template-columns:minmax(0,1fr) 56px}.hbar .tr{grid-column:1/-1;grid-row:2}.layer{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:minmax(0,1fr);gap:2px}.read .body p{font-size:18px}.fbar{top:0}.moment{position:static}.units{gap:3px}.ptop .rate{margin-left:0}}
+@container (max-width:640px){.panel{grid-template-columns:minmax(0,1fr)}.hbar{grid-template-columns:minmax(0,1fr) 56px}.hbar .tr{grid-column:1/-1;grid-row:2}.compare{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mast .wrap{flex-wrap:nowrap;padding-block:12px}.logo{font-size:23px}.logo small{font-size:11px}.mast nav{margin-left:auto;flex-wrap:nowrap}.mbtn{padding:6px 10px;font-size:13px}.concept{font-size:12px}.moment .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-block:8px}.moment .wrap::-webkit-scrollbar{display:none}.moment b{display:none}#moments{flex-wrap:nowrap!important}.why{display:none}.opt{margin-left:0}p.mwhy{display:block}.chip{flex:none}#moments{flex:none}.mbtn{white-space:nowrap}.logo small .sfx{display:none}}
+.mwhy{display:none;font-size:13px;color:var(--muted);margin:0 0 14px}
+.mwhy strong{color:var(--flame)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* desks */
+.desk{border:1px solid var(--rule);border-radius:var(--r);padding:18px 20px;background:var(--bg)}
+.dhead{display:flex;gap:14px;align-items:flex-start}
+.dhead h3{font:600 22px/1.15 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
+.dmeta{font-size:14px;color:var(--muted);margin:0 0 8px}
+.dav{flex:none;width:46px;height:46px;border-radius:50%;background:var(--grad);display:grid;place-items:center;padding:3px}
+.dav b{width:100%;height:100%;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:700 19px Inter,sans-serif;color:var(--ink)}
+.dav.big{width:92px;height:92px}.dav.big b{font-size:36px}
+.dav.on{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 0 10px #ff149322}}
+.drow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.dseg{display:flex;border:1px solid var(--rule);border-radius:999px;padding:3px;overflow-x:auto}
+.dseg button{border:0;background:none;border-radius:999px;padding:8px 13px;font-size:14px;min-height:38px;white-space:nowrap;color:var(--muted)}
+.dseg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pres{display:grid;justify-items:center;text-align:center;gap:10px;background:var(--paper);border-radius:18px;padding:22px 16px;margin-bottom:14px}
+.pcap{font-size:18px;line-height:1.4;max-width:46ch;min-height:2.8em}
+.pres .dmeta{max-width:52ch;margin:0}
+.dlog{display:grid;gap:10px}
+.dq{justify-self:end;background:var(--river);color:#fff;border-radius:18px 18px 4px 18px;padding:9px 14px;max-width:85%}
+.dans{background:var(--paper);border-radius:18px;padding:14px 16px}
+.dans blockquote{margin:0 0 12px;padding-left:12px;border-left:3px solid var(--river);font-size:16px}
+.dcite{display:block;margin-top:6px;border:0;background:none;padding:0;color:var(--river);font-size:13px;font-weight:600;text-align:left}
+.dcomp{margin:12px 0}.dcomp ul{margin:0;padding-left:18px}
+.dclabel{font-size:12px;font-weight:600;color:var(--flame);margin-bottom:6px}
+.dnext{display:flex;gap:6px;flex-wrap:wrap}
+.dnext .fmt svg{width:15px;height:15px;vertical-align:-3px;margin-right:5px}
+.dtrust{margin-top:12px;font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-top:8px}
+.dtrust button{border:0;background:none;padding:0;color:var(--flame);font-size:13px;text-decoration:underline}
+.dform{display:flex;gap:8px;margin-top:14px}
+.dform input{flex:1;font:16px Inter,sans-serif;border:1px solid var(--rule);border-radius:999px;padding:11px 16px;background:var(--bg);color:var(--ink);min-height:44px}
+.dform .send{width:44px;height:44px;border-radius:50%;border:0;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+.dform .send svg{width:18px;height:18px}
+.dagain{margin-top:10px}
+.dansw{font-size:17px;line-height:1.5;margin:0 0 12px}
+.dsrc{border:1px solid var(--rule);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.dsrch{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.dsrch b{color:var(--ink)}
+.dlock{display:grid;color:var(--flame)}.dlock svg{width:14px;height:14px}
+.dbadge{margin-left:auto;font-size:12px;font-weight:600;color:var(--flame);background:var(--flamepale);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.dsrc blockquote{margin:10px 0 12px;color:var(--muted);font-style:italic}
+.dcta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dcta .open{margin:0;font-size:14px;padding:9px 16px}
+.dfaq{margin-top:16px}
+.dfu{margin-top:12px;padding-top:10px;border-top:1px dashed var(--rule)}.dfu .qchips{margin-top:6px}.chip.fu{border-color:var(--flame);color:var(--flame)}.chip.fu::before{content:'↳ ';opacity:.7}
+.read .body p.cited{background:var(--riverpale);border-left:3px solid var(--river);padding:6px 10px;margin-left:-13px;border-radius:0 8px 8px 0}
+.desks h1{margin:0 0 10px;letter-spacing:-.03em}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:18px 0 22px}
+.dcard{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:var(--r);padding:14px 16px;min-height:44px}
+.dcard[aria-current=true]{border-color:var(--river);background:var(--riverpale)}
+.dcard b{display:block;font-size:17px}.dcard .dav b{display:grid;font-size:19px}.dcard small{display:block;font-size:13px;color:var(--muted)}.dcard .dst{margin-top:4px;color:var(--ink)}
+.dsplit{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start;padding-bottom:40px}
+.drules ul{padding-left:18px;margin:6px 0 10px;font-size:14px}.drules li{margin-bottom:6px}.drules h4{margin:0}
+.dthumb{font:700 16px Inter,sans-serif;font-style:normal;color:var(--ink)}
+.storydesk{margin-top:32px}
+@media(max-width:900px){.dsplit{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.desk{padding:14px}.dav.big{width:76px;height:76px}}
+</style>
+
+<header class="mast"><div class="wrap">
+  <button class="logo" id="home" aria-label="The River Review, front page">The River Review<small>Agentic Edition<span class="sfx"> · one story, every format</span></small></button>
+  <nav><button class="mbtn theme" id="themeBtn" type="button" aria-label="Switch to dark mode" aria-pressed="false"></button></nav>
+</div></header>
+<div class="moment"><div class="wrap">
+  <b>Your moment</b>
+  <span id="moments" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+  <span class="why" id="why"></span>
+  <span class="opt"><button class="chip" id="large" aria-pressed="false">Larger text</button></span>
+</div></div>
+<main class="wrap" id="app"><p>Loading the edition…</p></main>
+<footer class="wrap">The River Review is a prototype. Figures come from public sources (LivePerson's published case study and interviews, Digiday, Ofcom) and Chris Huggins's CV. Audio is spoken by your device's built-in voices; explainer films are generated in the page from each story's source text.</footer>
+<div id="drawer"></div>
+
+<script>
+{
+const ICON={
+read:'<path d="M4 5h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4z M20 5h-4a2 2 0 0 0-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+listen:'<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H4zM17 14h3v5h-3z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+podcast:'<circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 15a7 7 0 1 1 10 0M11 14h2l-.5 7h-1z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+info:'<rect x="3" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 7.5h4a3 3 0 0 1 3 3V13" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+chart:'<path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+short:'<rect x="7" y="3" width="10" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 10l3 2-3 2z" fill="currentColor"/>',
+long:'<rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor"/>',
+quiz:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',pause:'<path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/>'};
+const ic=(k)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+const FORMATS=[['read','Read'],['listen','Listen'],['podcast','Podcast'],['info','Infographic'],['chart','Data'],['short','60s video'],['long','Long video'],['quiz','Gamification']];
+const FNAME=Object.fromEntries(FORMATS);
+const MOMENTS={
+ commute:{label:'On the move',lead:['listen','podcast'],layout:'commute',why:'audio leads and the edition plays as one briefing, because eyes are busy and hands are full.'},
+ desk:{label:'Sitting comfortably',lead:['read','chart'],layout:'desk',why:'the full story leads, with charts and films a tap away, because there is time to read.'},
+ glance:{label:'Quick break',lead:['short','quiz'],layout:'glance',why:'each story shrinks to three lines and a 60-second film, because time is short.'}};
+const BYLINE='Source material: Chris Huggins, Head of Conversational AI';
+
+const S=[
+{id:'genui',section:'Leader',fly:'Generative interfaces',head:'The future is hyper-personalisation',rub:'Virtual assistants made customers do the typing. The next generation of AI agents will draw the answer instead',min:4,kf:['<3s','target time to the first useful action'],aff:{commute:2,desk:3,evening:2,glance:2},chart:'mix',info:'compare',
+brief:['Generative UI lets an agent build the screen, not just write a reply.','A “trust layer” keeps prices and terms inside pre-approved components.','This edition applies the same idea to news: one story, many formats.'],
+body:['For a decade the virtual assistant has looked the same: a white bubble, a blinking cursor and a polite request to “type your question below”. Customers obliged in their millions. Yet the format put the burden on the wrong party. The customer had to find the words; the machine merely had to match them.',
+'Generative user interfaces, or GenUI, flip that arrangement. Rather than replying in paragraphs, an agent assembles the screen itself: a product card when the customer is comparing, a step tracker when they are waiting for an engineer, two buttons when only two answers make sense. Chris Huggins, Head of Conversational AI at Virgin Media O2, judges every change by one question: is it accelerating the path to resolution? The fastest path is seldom a sentence.',
+'The obvious worry is control. A free-text model can promise a discount that does not exist or garble the terms of a contract. Mr Huggins’s answer, which he calls the trust layer, is that the brand owns the components and the agent merely chooses among them. Prices, eligibility rules and legal wording live inside pre-approved building blocks. The model decides which block to show, and when, but cannot rewrite what is in it. Compliance is designed in rather than checked afterwards.',
+'Speed matters as much as safety. His plan for the next front end set a target of under three seconds before a customer sees the first useful action, on the reasoning that a slow assistant feels like a stupid one. Carousels, quick-reply chips and short clips cut the effort of each turn and, with it, the share of customers who give up.',
+'The same logic applies well beyond customer service. A news story is also a set of facts that can be rendered many ways: as prose, a chart, a spoken summary or a short film. This edition is built on that idea. Each article is written once, as structured source material, and the interface decides how to present it for the reader’s moment: audio on the move, diagrams at a desk, video in the evening.',
+'Whether readers will trust a machine that rearranges the page for them is an open question. The bet is that they will, provided they can see why and overrule it. That is why every view here says how it was composed, and lets the reader choose another.'],
+pod:[['h','Welcome to the briefing. Today: why the virtual assistant text box may be on its way out.'],['g','The text box makes the customer do the work. They have to find the words, and the bot has to guess what they meant.'],['h','So what replaces it?'],['g','Generative UI. The agent builds the screen: a product card, a tracker, two buttons. It shows rather than tells.'],['h','Isn’t that risky? Models make things up.'],['g','Which is why the brand owns the components. Prices and terms sit inside approved blocks. The model picks the block; it can’t rewrite it. That’s the trust layer.'],['h','And this app is doing the same thing to the news.'],['g','Exactly. One story, written once, shown as text, audio, a chart or a film depending on your moment.']],
+scenes:[['The problem','The text box makes customers do the work','chat'],['The shift','Agents now build the screen, not just the sentence','cards'],['The safeguard','The brand owns the blocks. The model only chooses.','shield'],['The target','First useful action in under three seconds','clock'],['The idea, applied','One story. Eight formats. Your moment decides.','formats'],['The promise','Every view says why it was composed, and you can overrule it','eye']],
+quiz:[['In the trust-layer model, who controls the wording of prices and terms?',['The language model','The brand’s pre-approved components','The customer'],1,'The model chooses which component to show; the content inside it is owned and approved by the brand.'],['What front-end target did the plan set?',['Under three seconds to the first useful action','Under ten seconds to a reply','A reply in one message'],0,'A slow assistant feels like a stupid one, so time to first useful action was capped at three seconds.'],['What question is every change judged by?',['Does it cut cost?','Is it accelerating the path to resolution?','Does it increase engagement?'],1,'Resolution speed is the guiding principle; cost and satisfaction follow from it.']],
+src:[['The Trust Layer: talk and live demo','https://chrishugss-png.github.io/GenUI_TrustLayer/'],['Chris Huggins: CV','https://chrishuggins.com/']]},
+
+{id:'sell',section:'Business',fly:'Conversational commerce',head:'The bot that learned to sell',rub:'How a British broadband firm turned its chat window into one of its best shop assistants',min:4,kf:['42%','digital sales conversion, at best'],aff:{commute:2,desk:2,evening:3,glance:2},chart:'sell',info:'machine',video:true,
+brief:['Moving from live chat to messaging let conversations survive the commute.','100+ bots plus agent assist lifted conversion to as much as 42%.','One sale in five now comes through conversation.'],
+body:['In the early days of web chat at Virgin Media, a conversation lasted only as long as the browser tab. Customers who lost signal on the train lost their place too. Most of those chats, Mr Huggins noticed, happened on the commute, before and after work. The fix was to move from live chat to asynchronous messaging, so that a conversation could pause in a tunnel and resume at home. The switch was made in a single, stressful day.',
+'Messaging opened the door to automation. Working with LivePerson, the team built more than 100 purpose-built bots to capture what customers wanted, route them and handle parts of the sale, while a tool called Conversation Assist suggested the right bot or answer to human advisers mid-conversation. The machines took the monotonous parts, such as reading out terms and conditions; people kept the persuasive and emotional ones.',
+'The results, published in LivePerson’s case study, were striking for a channel once seen as a cost: conversion of up to 42%, a 29% lower cost per acquisition, 35% higher agent efficiency and customer satisfaction holding at 86%. One sale in five now comes through conversation. A separate programme of A/B testing lifted conversion by 83%.',
+'The lesson Mr Huggins draws is about context. “We’re using online behavioural signals to dictate the user experience within our bot interactions,” he told LivePerson’s Generation AI podcast. A customer arriving from an installation page gets an installation conversation; one comparing bundles gets a comparison. The work won Virgin Media and LivePerson the Digiday Technology Award for best e-commerce technology in 2023.',
+'Nor did it stop there. The estate later moved to Amazon Connect and Lex, a migration framed not as a lift-and-shift but as a way to put more customer data to work in every conversation.'],
+pod:[['h','Today: how a chat window became a shop assistant.'],['g','It started with a commuter problem. Chats died when the train went into a tunnel. Moving to messaging meant the conversation waited for you.'],['h','And then the bots arrived.'],['g','More than a hundred of them, each with one job: capture intent, route, handle part of the sale. And Conversation Assist whispered the right bot to human advisers.'],['h','Did it work?'],['g','Conversion of up to 42 per cent, cost per acquisition down 29 per cent, satisfaction at 86. One sale in five through conversation.'],['h','What’s the secret?'],['g','Context. Where you came from on the website shapes the conversation you get.']],
+scenes:[['The commute','Chats died in tunnels. Messaging let them wait.','phone'],['The machine','100+ bots, each with one job','cards'],['The assist','Bots whisper the next best step to human advisers','people'],['The result','Up to 42% conversion. 29% lower cost per sale.','chart'],['The secret','Where you came from shapes what you’re shown','eye']],
+quiz:[['Why did the team move from live chat to messaging?',['To cut licence costs','Chats were lost when commuters lost signal','Regulators required it'],1,'Most chats happened on the commute; asynchronous messaging let them survive a dropped connection.'],['What did Conversation Assist do?',['Replaced human advisers','Suggested bots and answers to advisers mid-chat','Translated chats'],1,'It augmented people rather than replacing them.'],['What share of sales came through conversation?',['One in twenty','One in ten','One in five'],2,'LivePerson’s case study reports one in five sales from conversational channels.']],
+src:[['LivePerson case study: Virgin Media’s conversational selling machine','https://www.casestudies.com/company/liveperson/case-study/building-virgin-medias-conversational-selling-machine'],['Meeting customers where they are (LivePerson blog, 2022)','https://www.liveperson.com/blog/vm-digital-customer-engagement-strategy/'],['AI transformation at Virgin Media (Generation AI podcast)','https://www.liveperson.com/blog/ai-transformation-at-virgin-media/'],['Digiday Technology Awards 2023 winners','https://digiday.com/media/liveperson-virgin-media-papercup-and-seismic-are-2023-digiday-technology-awards-winners/']]},
+
+{id:'contain',section:'Finance & economics',fly:'Measuring machines',head:'Containment by design',rub:'The usual way of scoring customer-service bots rewards the wrong thing. There is a better yardstick',min:4,kf:['£108m+','avoided cost over ten years'],aff:{commute:1,desk:4,evening:1,glance:2},chart:'calc',info:'eq',
+brief:['“Containment” alone rewards bots that refuse to hand over.','Measure escalation, designed outcomes and continuance instead.','9m interactions × 40% × £3 a year comes to £108m over a decade.'],
+body:['Ask a company how well its virtual assistant works and it will probably quote a “containment rate”: the share of conversations that never reach a human. The number is easy to collect and easy to game. A bot that refuses to hand over, or that confuses people until they leave, scores well.',
+'Mr Huggins argues for a stricter set of measures. In a hybrid system, where a virtual assistant can either resolve an issue or pass it to a person, the first is the escalation rate: unique interactions escalated, divided by all unique interactions. It is a barometer of whether the assistant can actually resolve things.',
+'Second is what he calls containment by design. Some journeys are built to end in a specific outcome: an order, say, or a hand-off to a self-service page. Success means the conversation reached that designed end point, not merely that it avoided a human. Because one session can hold several journeys, a customer might settle a billing query with the bot and then, quite properly, ask for a person about something else. Each journey is judged on its own merits.',
+'Third is continuance: the share of customers who carry on at each step of a dialogue. It shows where a flow loses people long before the final tally does.',
+'Only then does money enter. The value of a contained journey is the cost of the human contact it avoided. Mr Huggins’s own sums are simple: roughly 9m interactions a year, 40% containment and about £3 saved for each contained interaction. Over a decade that comes to more than £108m of avoided cost, the figure he cites for his years at Virgin Media and Virgin Media O2. Readers can rerun the sums with their own assumptions.',
+'The broader point is that measures shape behaviour. Score a bot on deflection and you will build a wall. Score it on resolution and you will build a shop assistant.'],
+pod:[['h','Today: how do you know if a virtual assistant is any good?'],['g','Most firms quote containment: chats that never reach a human. But a bot that refuses to hand over scores brilliantly.'],['h','So what should they measure?'],['g','Three things. Escalation rate, to see if it can resolve. Containment by design: did the journey reach the outcome it was built for? And continuance: where do people drop off?'],['h','And the money?'],['g','Value is the human contact you avoided. Nine million interactions a year, 40 per cent contained, about three pounds each. Over ten years, more than 108 million pounds.'],['h','The moral?'],['g','Score bots on deflection and you build a wall. Score them on resolution and you build a shop assistant.']],
+scenes:[['The trap','Containment alone rewards bots that never let go','shield'],['Measure one','Escalation rate: can it actually resolve?','chart'],['Measure two','Containment by design: did it reach the planned outcome?','flow'],['Measure three','Continuance: where do people drop off?','steps'],['The sum','9m × 40% × £3 a year → £108m over ten','coin'],['The moral','Score resolution, and you build a shop assistant','eye']],
+quiz:[['Why is a plain containment rate misleading?',['It is hard to measure','A bot that never hands over scores well','It ignores costs'],1,'Avoiding humans is not the same as resolving the problem.'],['What does “containment by design” check?',['That the journey reached its designed end point','That the bot answered in under three seconds','That no human was involved all session'],0,'A session can hold several journeys; each is judged against its own intended outcome.'],['What assumptions produce the £108m figure?',['18m × 60% × £1 over 10 years','9m × 40% × £3 over 10 years','4m × 90% × £3 over 10 years'],1,'About 9m interactions a year, 40% contained, £3 avoided each, for a decade.']],
+src:[['Chris Huggins: CV (method for the £108m+ figure)','https://chrishuggins.com/']]},
+
+{id:'agents',section:'Technology',fly:'Ten years of virtual assistants',head:'From rules to agents',rub:'A decade inside one company’s conversational AI shows how the technology grew up',min:4,kf:['18m+','AI interactions a year'],aff:{commute:3,desk:3,evening:2,glance:1},chart:'timeline',info:'arch',
+brief:['Four eras: rules, understanding, generative, agentic.','Each era augmented the last rather than replacing it.','The plumbing moved to a layered cloud architecture along the way.'],
+body:['In 2016 a virtual assistant was a decision tree with a friendly name. It recognised a handful of phrases, asked fixed questions and fell over the moment a customer went off-script. Mr Huggins joined Virgin Media’s product team that year to build them, and spent much of the next five years wiring bots into the rest of the business through APIs, so that they could check whether a home could get a service, or what a customer already owned.',
+'The second era was about understanding. Natural-language understanding (NLU) let bots map messy sentences to intents, and teams learned to tune them like any other model: measuring precision and recall, merging near-identical intents into broader “meta-intents” and retraining. Messaging made the conversations persistent.',
+'The third era arrived with large language models. Rather than tearing up the old estate, the sensible move was to augment it: using LLMs for harder intents, to pull details out of free text and to draft answers from unstructured knowledge. Underneath, the plumbing changed too. Messaging moved from LivePerson to Amazon Connect and Lex, a layered design in which the website or app asks a session service to open a chat, and the cloud platform handles intent recognition, flows and queues.',
+'The fourth era, now beginning, is agentic. Instead of following a scripted flow, an agent plans its own route to the customer’s goal, calling tools as it goes. Mr Huggins drew up the high-level design and core principles for moving virtual assistants serving more than a million users onto such agents.',
+'Through all four eras the scale grew: his teams’ assistants now handle more than 18m interactions a year. What has not changed is the test applied to every change: is this accelerating the path to resolution?'],
+pod:[['h','Today: ten years of virtual assistants in four acts.'],['g','Act one, 2016: decision trees with friendly names. Useful, brittle, wired to the business through APIs.'],['h','Act two?'],['g','Understanding. Language models that map messy sentences to intents, tuned like any other model.'],['h','Then the large language models.'],['g','Used to augment, not replace: harder intents, pulling details from free text. And the plumbing moved to a layered cloud set-up.'],['h','And act four?'],['g','Agents. They plan their own route to your goal and call tools along the way. Same test as ever: does it speed up resolution?']],
+scenes:[['2016','Rules: decision trees with friendly names','flow'],['Era two','Understanding: messy sentences mapped to intents','chat'],['Era three','Generative: LLMs augment the estate','cards'],['The plumbing','A layered cloud architecture underneath','layers'],['Era four','Agentic: the bot plans its own route','eye'],['The scale','18m+ AI interactions a year','chart']],
+quiz:[['What characterised the first era of virtual assistants?',['Decision trees with fixed questions','Large language models','Autonomous agents'],0,'Early bots followed scripts and failed off-script.'],['How were LLMs introduced into the estate?',['By replacing every bot at once','By augmenting existing flows','Only for voice'],1,'They took on harder intents and free-text extraction alongside the existing flows.'],['What defines an agentic assistant?',['It uses a bigger model','It plans its own route and calls tools','It only answers FAQs'],1,'Agents pursue a goal rather than follow a fixed flow.']],
+src:[['Chris Huggins: CV','https://chrishuggins.com/']]},
+
+{id:'tariffs',section:'Britain',fly:'Broadband and poverty',head:'Help for those who need it most',rub:'Cheap broadband for poorer households exists. Getting people onto it is the hard part',min:4,kf:['<9%','of eligible households use a social tariff'],aff:{commute:3,desk:3,evening:2,glance:2},chart:'units',info:'flow',
+brief:['532,000 UK households were on social tariffs in June 2025.','That is under 9% of the 6.2m on Universal Credit.','A consented, in-chat eligibility check removes the paperwork.'],
+body:['Britain’s broadband firms offer “social tariffs”, cut-price packages for households on benefits such as Universal Credit. Few people use them. Ofcom, the regulator, counted 532,000 households on such deals in June 2025, up from 506,000 a year earlier. Set against 6.2m households on Universal Credit, that is a take-up rate of under 9%.',
+'Part of the problem is friction. Proving eligibility has traditionally meant digging out a benefit letter, photographing it and waiting for someone to check it. Each step is a chance to give up, and the people most likely to give up are those with the least time and mobile data to spare.',
+'Mr Huggins’s team designed a different route. Inside a chat, a customer says which benefit they receive and gives a few details: name, date of birth, postcode. After explicit consent, the assistant checks eligibility directly with the Department for Work and Pensions through a secure API. If the check passes, the customer sees the tariffs they qualify for and can order in the same conversation.',
+'The design work lies in the failure paths. A check can fail because details do not match, because the benefit is out of scope or because a system is down. Each failure has its own explanation and next step. Mistyped details get up to two retries before a human adviser steps in, carrying the conversation’s context so that nothing has to be repeated.',
+'The journey, built across web, app and conversational AI, was later rolled out from Virgin Media to O2. It is a small example of a larger argument: that automation is most valuable not where it replaces people, but where it removes the paperwork that keeps help from those who need it.'],
+pod:[['h','Today: the cheap broadband almost nobody uses.'],['g','Social tariffs exist for households on benefits. But Ofcom found only 532,000 households on them, under 9 per cent of those on Universal Credit.'],['h','Why so few?'],['g','Paperwork. Find the letter, photograph it, wait. Every step is a chance to give up.'],['h','What’s the alternative?'],['g','Check eligibility in the chat. With consent, the assistant asks the Department for Work and Pensions directly. Pass, and you see your tariffs and order right there.'],['h','And if it fails?'],['g','Every failure has its own explanation. Two retries for typos, then a human who already has the context.']],
+scenes:[['The gap','Under 9% of eligible homes use a social tariff','chart'],['The friction','Letters, photos, waiting. Each step loses people.','steps'],['The fix','Consent, then a direct check with the DWP','shield'],['The result','Eligible? See your tariffs and order in the chat','cards'],['The safety net','Two retries, then a human with full context','people']],
+quiz:[['How many UK households were on social tariffs in June 2025?',['About 53,000','About 532,000','About 5.3m'],1,'Ofcom counted 532,000, up from 506,000 a year earlier.'],['What happens before the eligibility check runs?',['The customer uploads a letter','The customer gives explicit consent','An adviser approves it'],1,'Consent comes first; then the assistant calls the DWP check.'],['What happens after two failed retries?',['The chat ends','A human adviser takes over with context','The customer is sent a form'],1,'The hand-off carries the conversation so nothing is repeated.']],
+src:[['Ofcom finds 532,000 UK homes on social tariffs (ISPreview, Feb 2026)','https://www.ispreview.co.uk/index.php/2026/02/ofcom-find-532000-uk-homes-taking-social-broadband-and-mobile-tariffs.html']]},
+
+{id:'squad',section:'Business',fly:'Management',head:'Build the right thing',rub:'What a conversational-AI team learned about running itself',min:3,kf:['100%','of experience changes tested'],aff:{commute:3,desk:2,evening:2,glance:3},chart:'rhythm',info:'loop',
+brief:['One squad across sales, movers and retentions, for both brands.','Right thing, built fast, built right: three owners, one rhythm.','Transcripts feed an “intelligence layer” and a repository of opportunity.'],
+body:['Small teams building AI products face a peculiar problem: the technology changes faster than the organisation chart. Mr Huggins’s answer at Virgin Media O2 was a single squad spanning sales, home movers and retentions across both brands, rather than separate teams duplicating effort.',
+'Roles were split by a simple rule. The head of department decides what to build, owning the backlog and stakeholders’ expectations: build the right thing. A senior developer runs the day-to-day and shortens the feedback loop: build it fast. Designers, developers and testers own quality: build the thing right. Daily stand-ups, one-week sprints and fortnightly show-and-tells keep the rhythm.',
+'Priorities come from data rather than opinion. Every transcript, deviation and hand-off is mined for intents, behaviours and resolution rates, turning unstructured chatter into what the team calls an intelligence layer. Findings feed a cross-brand repository of opportunity, reviewed each quarter to pick the biggest blockers to resolution. Fixes go straight back into the assistant; insights about the wider website go to other squads. Every change to the experience is tested before it ships.',
+'The team borrows from psychology too. Its workshops on “desirable difficulty” (people remember what they work a little to complete) and the Keats heuristic (rhyme makes a claim feel truer) shape how bots phrase things. Its communication policy opens with a line many managers could use: “Nobody has the right to be understood. Everybody has the right to be respected.”',
+'None of this is exotic. That is rather the point. As agents take on more of the work, the scarce skill will be deciding what they should do, and checking that they did it.'],
+pod:[['h','Today: how an AI team runs itself.'],['g','One squad across sales, movers and retentions, for both brands. No duplicated effort.'],['h','Who decides what?'],['g','Three owners. The head of department builds the right thing. The senior developer builds it fast. The makers build it right.'],['h','And how do they choose what to work on?'],['g','Transcripts. Every conversation is mined into an intelligence layer, and the biggest blockers go into a quarterly repository of opportunity.'],['h','Anything surprising?'],['g','A dash of psychology. Desirable difficulty, rhyme for trust, and a rule: nobody has the right to be understood, everybody has the right to be respected.']],
+scenes:[['The squad','One team across sales, movers and retentions','people'],['The rule','Right thing. Built fast. Built right.','steps'],['The rhythm','Daily stand-up, weekly sprint, fortnightly show-and-tell','clock'],['The engine','Transcripts become an intelligence layer','layers'],['The craft','Desirable difficulty. Rhyme for trust.','chat']],
+quiz:[['Who owns “build the right thing”?',['The senior developer','The head of department','The test team'],1,'The head of department owns the backlog and stakeholder expectations.'],['What feeds the repository of opportunity?',['Executive requests','Mined conversation transcripts','Competitor research'],1,'Transcripts are distilled into an intelligence layer and prioritised quarterly.'],['What is “desirable difficulty”?',['Making bots deliberately slow','People remember what they work a little to complete','Hiding the human option'],1,'A little effort improves recall, which informs how bots phrase things.']],
+src:[['Chris Huggins: CV','https://chrishuggins.com/']]}
+];
+
+/* ---------- state ---------- */
+const el=(id)=>document.getElementById(id);
+const esc=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usage={};FORMATS.forEach(([k])=>usage[k]=0);
+const done=new Set();const opened=new Set();
+let moment=autoMoment();let manual=false;let depth='standard';
+function autoMoment(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,wk=d.getDay()%6!==0;if(wk&&((h>=6.5&&h<9.5)||(h>=17&&h<19)))return'commute';if(h>=19&&h<23.5)return'desk';if(h>=9.5&&h<17)return'desk';return'glance'}
+function whyText(){const d=new Date();const t=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});const m=MOMENTS[moment];return manual?`<strong>You chose “${m.label}”:</strong> ${m.why}`:`<strong>Composed for ${t}, ${d.toLocaleDateString('en-GB',{weekday:'long'})}:</strong> ${m.why}`}
+function leadFor(s){const m=MOMENTS[moment].lead;return m[0]}
+
+/* ---------- speech ---------- */
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){try{voices=synth?synth.getVoices():[]}catch(e){voices=[]}}
+loadVoices();if(synth)synth.onvoiceschanged=loadVoices;
+function pickVoices(){const gb=voices.filter(v=>/en-GB/i.test(v.lang));const en=voices.filter(v=>/^en/i.test(v.lang));const pool=gb.length?gb:en;return[pool[0]||null,pool[1]||pool[0]||null]}
+let speakToken=0;
+function stopSpeech(){speakToken++;try{synth&&synth.cancel()}catch(e){}}
+function speakQueue(items,{rate=1,onItem,onEnd}={}){stopSpeech();const tok=speakToken;const[v1,v2]=pickVoices();let i=0;
+ if(!synth){let t=()=>{if(tok!==speakToken)return;if(i>=items.length){onEnd&&onEnd();return}onItem&&onItem(i);i++;setTimeout(t,Math.max(2200,items[i-1].text.length*55/rate))};t();return}
+ const next=()=>{if(tok!==speakToken)return;if(i>=items.length){onEnd&&onEnd();return}const it=items[i];onItem&&onItem(i);const u=new SpeechSynthesisUtterance(it.text);u.lang='en-GB';u.rate=rate;const v=it.voice===2?v2:v1;if(v)u.voice=v;if(it.voice===2&&v1===v2)u.pitch=.8;u.onend=()=>{i++;next()};u.onerror=()=>{i++;next()};try{synth.speak(u)}catch(e){i++;setTimeout(next,50)}};next()}
+
+/* ---------- moment bar ---------- */
+function renderMoments(){el('moments').innerHTML=Object.entries(MOMENTS).map(([k,m])=>`<button class="chip" data-m="${k}" aria-pressed="${k===moment}">${m.label}</button>`).join('');el('why').innerHTML=whyText()}
+el('moments').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;moment=b.dataset.m;manual=true;renderMoments();route();if(moment==='glance')openFeedNow()});
+el('large').addEventListener('click',e=>{const on=document.body.classList.toggle('large');e.currentTarget.setAttribute('aria-pressed',on)});
+
+/* ---------- front page ---------- */
+function order(){return S.slice(1).sort((a,b)=>b.aff[moment]-a.aff[moment])}
+function fmtChips(s,lead){return `<div class="fmtrow">${FORMATS.map(([k,l])=>`<button class="fmt${k===lead?' lead':''}" data-open="${s.id}" data-f="${k}">${l}</button>`).join('')}</div>`}
+function card(s){const lead=leadFor(s);const L=MOMENTS[moment].layout;
+ if(L==='commute')return `<div class="row"><button class="play" data-open="${s.id}" data-f="podcast" aria-label="Play podcast: ${esc(s.head)}">${ic('play')}</button><div><div class="fly">${esc(s.section)} · ${esc(s.fly)}</div><h3><button data-open="${s.id}" data-f="listen">${esc(s.head)}</button></h3><div class="meta">Podcast about ${Math.max(2,Math.round(s.pod.length*.35))} min · Read aloud ${s.min} min</div></div><button class="fmt" data-open="${s.id}" data-f="listen">Listen</button></div>`;
+ if(L==='glance')return `<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="fly">${esc(s.fly)}</div><h3><button data-open="${s.id}" data-f="short">${esc(s.head)}</button></h3><ul class="brief">${s.brief.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div><div style="display:grid;gap:6px"><button class="fmt lead" data-open="${s.id}" data-f="short">60s video</button><button class="fmt" data-open="${s.id}" data-f="quiz">Quiz</button></div></div>`;
+ if(L==='evening')return `<div class="card"><button class="vtile" data-open="${s.id}" data-f="long">${s.video?'<img src="interview-poster.jpg" alt="">':filmThumb(s)}<span class="vt"><small>${s.video?'Interview · 46s':'Explainer film · '+s.scenes.length+' scenes'}</small>${esc(s.head)}</span></button><p>${esc(s.rub)}</p>${fmtChips(s,'long')}</div>`;
+ return `<div class="card"><div class="fly">${esc(s.section)} · ${esc(s.fly)}</div><h3><button data-open="${s.id}" data-f="${lead}">${esc(s.head)}</button></h3><p>${esc(s.rub)}</p><div class="kf"><b>${esc(s.kf[0])}</b><span>${esc(s.kf[1])}</span></div>${fmtChips(s,lead)}</div>`}
+function filmThumb(s){return `<span class="scenechip">${art(s.scenes[0][2],200)}</span>`}
+/* ---------- chat front page ---------- */
+const TAGS={genui:['genui','generative ui','interface','ui','text box','trust','trust layer','design','screen','compliance','big idea','leader','future','components'],
+ sell:['sales','sell','selling','commerce','conversion','liveperson','revenue','shop','interview','video','watch chris','chris speaking','commute','messaging'],
+ contain:['containment','measure','measuring','metric','metrics','kpi','cost','opex','money','saving','savings','roi','value','108','numbers','escalation','score','good is a virtual assistant','virtual assistant'],
+ agents:['agentic','agents','agent','history','timeline','llm','generative ai','aws','amazon','architecture','migration','evolution','decade','rules','nlu','tech','technology'],
+ tariffs:['social','tariff','tariffs','poverty','dwp','benefit','benefits','universal credit','ofcom','vulnerable','inclusion','broadband','low income','affordability'],
+ squad:['team','squad','leadership','lead','management','manage','culture','ways of working','agile','sprint','psychology','people','org','hiring','run a team']};
+const MWORDS={commute:['move','train','tube','bus','commute','commuting','walking','walk','driving','drive','car','gym','running','travel','headphones','listening','on the go'],
+ desk:['desk','office','work','laptop','computer','screen','study','at my desk','sitting','comfortable','comfortably','evening','tonight','sofa','couch','bed','relax','relaxing','unwind','tv','weekend'],
+  glance:['quick break','break','coffee','two minutes','2 minutes','quick','quickly','short','brief','glance','hurry','rush','minute','tldr','summary','summarise']};
+const FWORDS={listen:['listen','audio','read it to me','read aloud','hear'],podcast:['podcast','conversation','discussion','two voices'],chart:['chart','data','numbers','figures','stats','graph','calculator'],info:['infographic','diagram','flow','visual','explain how','architecture diagram'],short:['60s','60 second','short video','clip'],long:['watch','video','film'],quiz:['quiz','test me','test yourself','questions'],read:['read','article','text','full story']};
+const chat=[];let chatBooted=false;
+const has=(t,w)=>w.some(x=>new RegExp('(^|[^a-z])'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z]|$)').test(t));
+function parse(raw){const t=' '+raw.toLowerCase().replace(/[’']/g,"'")+' ';let m=null;for(const k in MWORDS)if(has(t,MWORDS[k])){m=k;break}
+ let f=null;for(const k of ['podcast','quiz','short','listen','chart','info','long','read'])if(has(t,FWORDS[k])){f=k;break}
+ const sc=S.map(s=>{let n=0;TAGS[s.id].forEach(w=>{if(has(t,[w]))n+=w.length>6?2:1});(s.head+' '+s.fly).toLowerCase().split(/\W+/).filter(w=>w.length>4).forEach(w=>{if(t.includes(' '+w))n+=2});return[s,n]}).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+ const about=/who is|about chris|about you|who made|huggins|cv|hire/.test(t);const all=/everything|all stories|whole edition|what'?s in|what do you have|surprise|anything|latest|today/.test(t)&&!sc.length;
+ return{m,f,hits:sc.map(x=>x[0]),about,all}}
+const AS={read:'the full text',listen:'a read-aloud',podcast:'a two-voice podcast',info:'an infographic',chart:'data you can explore',short:'a 60-second film',long:'a long-form film',quiz:'a quick game'};const NUM=['','One','Two','Three','Four','Five','Six'];
+function compose(q){const p=parse(q);const said=[];
+ if(p.m&&p.m!==moment){moment=p.m;manual=true;renderMoments();said.push(`${MOMENTS[moment].label}. I’ll adjust the content to be more suitable.`)}else if(p.m)said.push(`Still composing for “${MOMENTS[moment].label}”.`);
+ if(p.about){chat.push({who:'bot',kind:'about',lead:said.join(' ')});return}
+ if(p.hits.length){const s=p.hits[0];const f=p.f||leadFor(s);chat.push({who:'bot',kind:'story',sid:s.id,f,lead:(said.length?said.join(' ')+' ':'')+(p.hits.length>1?`${NUM[p.hits.length]} stories touch on that. The closest is <b>${esc(s.head)}</b>, here as ${AS[f]}${p.f?', as you asked':', to suit your moment'}.`:`That’s <b>${esc(s.head)}</b>. Here it is as ${AS[f]}${p.f?', as you asked':', to suit your moment'}.`),more:p.hits.slice(1,3).map(x=>x.id)});return}
+ if(p.f){const pick={chart:'contain',info:'tariffs',long:'sell',short:'sell',podcast:'genui',listen:'genui',quiz:'contain',read:'genui'}[p.f];const s=S.find(x=>x.id===pick);chat.push({who:'bot',kind:'story',sid:s.id,f:p.f,lead:(said.length?said.join(' ')+' ':'')+`Every story comes as ${AS[p.f]}. I’d start with <b>${esc(s.head)}</b>.`,more:S.filter(x=>x.id!==s.id).slice(0,2).map(x=>x.id),fmt:p.f});return}
+ if(p.m||p.all){chat.push({who:'bot',kind:'edition',all:p.all&&!p.m,lead:said.join(' ')||'Here’s the whole edition.'});return}
+ chat.push({who:'bot',kind:'miss',lead:'I couldn’t find that in this edition. It covers six stories. Pick one, or tell me where you’re reading.'})}
+function chipsFor(k,s){if(k==='story')return[['Make it shorter','short '+s.id],['Read it to me','listen '+s.id],['Show the data','chart '+s.id],['Play the game','quiz '+s.id],['Something else','what else is in the edition']];
+ if(k==='about')return[['Show me his interview','watch the interview'],['Show me the numbers','numbers on containment'],['Read the leader','read the big idea']];
+ return[['On the move','I’m on the move'],['Sitting comfortably','I’m sitting comfortably'],['Quick break','I’m on a quick break']]}
+function chipRow(list){return `<div class="qchips">${list.map(([l,q])=>`<button class="chip" data-q="${esc(q)}">${esc(l)}</button>`).join('')}</div>`}
+const PHRASE={commute:'listening on the move',desk:'sitting comfortably',glance:'a quick break'};
+function pickFmt(s,i){const L=MOMENTS[moment].lead;if(moment==='desk')return 'read';return L[i%2]}
+function fmtLabel(s,f){return({read:`Read · ${s.min} min`,listen:`Listen · ${s.min} min`,podcast:'Podcast · 3 min',info:'See the diagram',chart:'Explore the data',short:s.video?'Watch · 19s':'60s film',long:s.video?'Watch · 46s':'Film · 1 min',quiz:'Quick game'})[f]}
+function picks(n){const list=[...S].sort((a,b)=>b.aff[moment]-a.aff[moment]||S.indexOf(a)-S.indexOf(b)).slice(0,n);return `<div class="picks">${list.map((s,i)=>{const f=pickFmt(s,i);return `<button class="pick" data-open="${s.id}" data-f="${f}"><span class="part">${art(s.scenes[0][2],120)}</span><span class="ptxt"><b>${esc(s.head)}</b><small>${ic(f)}${esc(fmtLabel(s,f))}</small></span></button>`}).join('')}</div>`}
+function editionBlock(all){const L=MOMENTS[moment].layout;const pa=L==='commute'?`<div class="playall"><button class="bigplay" data-playall aria-label="Play the edition briefing">${ic('play')}</button><div><b>Play all six as one briefing</b><div class="psub pnow"></div></div></div>`:'';return `${pa}${picks(all?6:3)}`}
+function renderMsg(m,i){if(m.who==='me')return `<div class="me-msg"><span>${esc(m.text)}</span></div>`;
+ let body='';if(m.kind==='story'){const s=S.find(x=>x.id===m.sid);body=`<div class="mcard"><div class="fly">${esc(s.section)} · ${esc(s.fly)}</div><h3 class="mhead"><button data-open="${s.id}" data-f="${m.f}">${esc(s.head)}</button></h3><p class="mrub">${esc(s.rub)}</p><div class="mstage" data-slot="${i}"></div><div class="mfoot">${fmtChips(s,m.f)}<button class="open" data-open="${s.id}" data-f="${m.f}" style="margin:0">Open the story</button></div></div>${m.more&&m.more.length?`<div class="mrel"><div class="sec" style="margin:14px 0 0">Also relevant</div><div class="grid desk" style="margin-top:6px">${m.more.map(id=>card(S.find(x=>x.id===id))).join('')}</div></div>`:''}${chipRow(chipsFor('story',s))}`}
+ else if(m.kind==='edition')body=editionBlock(m.all)+chipRow(m.all?[['Anything on measuring bots?','anything on measuring bots?'],['Who is Chris Huggins?','who is Chris Huggins?']]:[['Show all six','show me everything'],['Anything on measuring bots?','anything on measuring bots?'],['Who is Chris Huggins?','who is Chris Huggins?'],['How does this work?','how does this work?']]);
+ else if(m.kind==='about')body=`<div class="mcard"><h3 class="mhead">Chris Huggins, Head of Conversational AI</h3><p class="mrub">The source behind every story in this edition. Ten years building conversational AI, from the first web-chat bots to agentic AI at enterprise scale.</p><div class="tiles"><div class="tile"><b>£108m+</b><span>value delivered through conversational AI</span></div><div class="tile"><b>18m+</b><span>AI interactions a year</span></div><div class="tile"><b>45%+</b><span>bot containment</span></div><div class="tile"><b>2024</b><span>VMO2 Innovation Leader Award</span></div></div><p class="note">More at <a href="https://chrishuggins.com/">chrishuggins.com</a></p></div>${chipRow(chipsFor('about'))}`;
+ else if(m.kind==='hello'){const d=new Date();const t=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});const h=d.getHours();const gr=h<12?'Good morning.':h<18?'Good afternoon.':'Good evening.';
+  return `<div class="greet"><h1>${gr}</h1><p class="gsub">${manual?`Set for <b class="hl">${esc(PHRASE[moment])}</b>.`:`It’s <b class="hl">${t}</b>, so I’ve set the edition for <b class="hl">${esc(PHRASE[moment])}</b>.`} Let me know if you’d like to change that, and if there’s anything specific you’re interested in.</p><div class="gm">${Object.entries(MOMENTS).map(([k,v])=>`<button class="chip" data-setm="${k}" aria-pressed="${k===moment}">${v.label}</button>`).join('')}</div><div class="plabel">Picked for you</div>${picks(3)}${feedEntry()}${deskEntry()}</div>`}
+ else if(m.kind==='feed')body=feedEntry();
+ else if(m.kind==='how')body=`<div class="qchips"><button class="chip" data-showhow>Open how it works</button><button class="chip" data-showlab>See the Edition lab</button></div>`;
+ else body=chipRow(S.map(s=>[s.head,'read '+TAGS[s.id][0]]));
+ return `<div class="bot-msg"><div class="who">The River Review</div>${m.lead?`<p class="mlead">${m.lead}</p>`:''}${body}</div>`}
+function front(){current=null;document.querySelector('.moment').hidden=true;document.body.classList.add('home');
+ if(!chatBooted){chatBooted=true;const d=new Date();const h=d.getHours();const gr=h<12?'Good morning':h<18?'Good afternoon':'Good evening';const t=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  chat.push({who:'bot',kind:'hello'})}
+ el('app').innerHTML=`<div class="chatcol"><div id="log" aria-live="polite"></div></div><form class="composer" id="composer"><div class="cin"><input id="q" type="text" autocomplete="off" placeholder="Ask, or tell me where you are" aria-label="Ask the edition"><button class="mic" type="button" id="mic" aria-label="Speak your request"${dict||coarse()?'':' hidden'}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="cnote" id="cnote">${dict||coarse()?'Type or speak. ':''}A prototype: in production, a language model picks from the same approved components.</div></form>`;
+ drawLog(false);
+ el('composer').addEventListener('submit',e=>{e.preventDefault();if(listening){try{dict.stop()}catch(x){}}const v=el('q').value.trim();if(!v)return;el('q').value='';dBase='';ask(v)});wireMic();
+ window.scrollTo(0,0)}
+function drawLog(scroll){const log=el('log');if(!log)return;stopSpeech();log.innerHTML=chat.map(renderMsg).join('');
+ chat.forEach((m,i)=>{const slot=log.querySelector(`[data-slot="${i}"]`);if(slot){const s=S.find(x=>x.id===(m.sid||S[0].id));renderFormat(s,m.f,slot,true)}});
+ log.querySelectorAll('[data-playall]').forEach(p=>{const now=p.parentElement.querySelector('.pnow');p.onclick=()=>{if(p.dataset.on){stopSpeech();delete p.dataset.on;p.innerHTML=ic('play');now.textContent='';return}p.dataset.on=1;p.innerHTML=ic('pause');speakQueue(S.map(s=>({text:s.head+'. '+s.brief.join(' ')})),{onItem:i=>now.textContent='Now: '+S[i].head,onEnd:()=>{delete p.dataset.on;p.innerHTML=ic('play');now.textContent='Briefing finished.'}})}});
+ if(scroll)scrollToLatest()}
+function scrollToLatest(){const go=(smooth)=>{const log=el('log');if(!log)return;const me=[...log.querySelectorAll('.me-msg')].pop();const bot=[...log.querySelectorAll('.bot-msg')].pop();const t=me||bot;if(!t)return;const top=t.getBoundingClientRect().top+window.scrollY-12;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:Math.max(0,top),behavior:smooth&&!reduce?'smooth':'auto'})};requestAnimationFrame(()=>requestAnimationFrame(()=>go(true)));setTimeout(()=>{const log=el('log');const me=log&&[...log.querySelectorAll('.me-msg')].pop();if(me&&Math.abs(me.getBoundingClientRect().top-12)>40)go(true)},650)}
+let dict=null,listening=false,dBase='',autoSend=false;
+try{window.claude?.use?.('dictation').then(d=>{if(!d)return;dict=d;d.onPartial(({text})=>{const q=el('q');if(q)q.value=(dBase+' '+text).trim()});d.onFinal(({text})=>{dBase=(dBase+' '+text).trim();const q=el('q');if(q)q.value=dBase});d.onState(({state,reason})=>{listening=state==='listening'||state==='starting';const m=el('mic');if(m){m.classList.toggle('on',listening);m.setAttribute('aria-label',listening?'Stop listening':'Speak your request')}const n=el('cnote');if(n&&listening)n.textContent='Listening… tap the microphone again when you’re done.';if(state==='idle'){if(n)n.textContent='Type or speak. A prototype: in production, a language model picks from the same approved components.';if(reason==='not_granted'||reason==='unavailable'){dict=null;if(m)m.hidden=!coarse()}const q=el('q');if(autoSend&&q&&q.value.trim()){autoSend=false;const v=q.value.trim();q.value='';dBase='';ask(v)}autoSend=false}});const m=el('mic');if(m)m.hidden=false;const n=el('cnote');if(n)n.textContent='Type or speak. A prototype: in production, a language model picks from the same approved components.'}).catch(()=>{})}catch(e){}
+function coarse(){try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}}
+function keyboardVoice(){const q=el('q'),n=el('cnote'),m=el('mic');if(!q)return;q.setAttribute('placeholder','Tap the mic on your keyboard and speak');q.focus();if(m)m.classList.add('kb');if(n)n.innerHTML='Use the <b>microphone key on your phone’s keyboard</b> to speak, then tap send.';q.addEventListener('blur',()=>{q.setAttribute('placeholder','Ask, or tell me where you are');if(m)m.classList.remove('kb')},{once:true})}
+function wireMic(){const m=el('mic');if(!m)return;const q=el('q');if(q){q.setAttribute('enterkeyhint','send')}m.onclick=()=>{if(!dict){keyboardVoice();return}if(listening){autoSend=true;dict.stop().catch(()=>{});return}stopSpeech();dBase=el('q').value.trim();autoSend=false;dict.start().catch(err=>{const code=err&&err.code;if(code==='not_granted'||code==='unavailable'){dict=null;m.hidden=true}})}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-setm]');if(!b)return;moment=b.dataset.setm;manual=true;renderMoments();drawLog(false);if(moment==='glance')openFeedNow()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-showhow]'))showHow();else if(e.target.closest('[data-showlab]'))showLab()});
+function openFeedNow(){if(el('feed'))return;openFeed();feedState.started=true;const f=document.querySelector('[data-fstart]');if(f)f.remove()}
+function ask(v){chat.push({who:'me',text:v});if(/how (does|do) (this|it|the app|the edition) work|how it works|how (is|was) (this|it) (built|made)|architecture|under the hood|behind the scenes/i.test(v)){chat.push({who:'bot',kind:'how',lead:'Here’s how the edition works: one story, written once, rendered in eight formats and composed for your moment.'});drawLog(true);showHow();return}if(/\b(edition lab|the lab|lab|my stats|reading stats|analytics|how have i been reading|my reading|what have i read)\b/i.test(v)){chat.push({who:'bot',kind:'how',lead:'Here’s what this session is telling the composer.'});drawLog(true);showLab();return}if(/\b(feed|shorts|reels|scroll|swipe)\b/i.test(v)){chat.push({who:'bot',kind:'feed',lead:`Opening the 60-second feed, ordered for “${esc(MOMENTS[moment].label)}”. Swipe or scroll for the next story.`});drawLog(true);openFeed();return}const before=moment;compose(v);drawLog(true);if(moment==='glance'&&before!=='glance')openFeedNow()}
+function feedEntry(){const o=feedOrder();return `<button class="feedrow" data-openfeed><span class="fthumbs">${o.slice(0,4).map(s=>`<i>${art(s.scenes[0][2],60)}</i>`).join('')}</span><span class="ftxt"><b>60-second feed</b><small>Six stories, one swipe each</small></span><span class="fgo">${ic('play')}</span></button>`}
+/* ---------- 60-second feed ---------- */
+const feedState={muted:false,started:false,idx:0,timer:null,io:null,keys:null};
+function feedOrder(){return [...S].sort((a,b)=>b.aff[moment]-a.aff[moment]||S.indexOf(a)-S.indexOf(b))}
+function feedSlide(s,i){const sc=[s.scenes[0],s.scenes[1],s.scenes[s.scenes.length-1]];
+ const media=s.video?`<video playsinline preload="metadata" poster="interview-poster.jpg" src="interview-short.mp4"></video>`:sc.map((x,j)=>`<div class="fscene${j===0?' on':''}" data-j="${j}"><div class="fart">${art(x[2],300)}</div><div class="fk">${esc(x[0])}</div><div class="ft">${esc(x[1])}</div></div>`).join('');
+ return `<section class="fslide" data-i="${i}" data-id="${s.id}"><div class="fframe${s.video?' isvid':''}">${media}<div class="fbars">${(s.video?[0]:sc).map(()=>'<i><b></b></i>').join('')}</div><div class="fmeta"><div class="fsec">${esc(s.section)} · ${s.video?'Real footage':'Generated explainer'}</div><div class="fhead">${esc(s.head)}</div><div class="fcap" aria-live="polite">${s.video?'Chris Huggins, Head of Conversational AI, on Virgin Media’s conversational AI':esc(s.rub)}</div></div><div class="frail"><button data-fopen="${s.id}" data-ff="read" aria-label="Read the story">${ic('read')}<span>Read</span></button><button data-fopen="${s.id}" data-ff="long" aria-label="Watch the long version">${ic('long')}<span>Long</span></button><button data-fopen="${s.id}" data-ff="quiz" aria-label="Gamification">${ic('quiz')}<span>Game</span></button></div>${i===0?`<button class="fstart" data-fstart><span>${ic('play')} Tap to play with sound</span></button>`:''}</div></section>`}
+function openFeed(){stopSpeech();const order=feedOrder();feedState.started=false;feedState.idx=0;
+ const d=document.createElement('div');d.className='feed';d.id='feed';d.setAttribute('role','dialog');d.setAttribute('aria-label','60-second feed');
+ d.innerHTML=`<div class="ftop"><b>60-second feed</b><span>${order.length} stories on a loop · ordered for “${esc(MOMENTS[moment].label)}”</span><button data-fmute aria-label="Mute">${feedState.muted?'Sound off':'Sound on'}</button><button data-fclose aria-label="Close the feed">Close</button></div><div class="fnav"><button data-fstep="-1" aria-label="Previous story">↑</button><button data-fstep="1" aria-label="Next story">↓</button></div><div class="fscroll" id="fscroll">${order.map(feedSlide).join('')}</div>`;
+ document.body.appendChild(d);document.body.style.overflow='hidden';
+ const sc=el('fscroll');feedState.io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.6){const i=+en.target.dataset.i;if(i!==feedState.idx||!feedState.playing){feedState.idx=i;playSlide(i)}}})},{root:sc,threshold:[.6]});
+ sc.querySelectorAll('.fslide').forEach(x=>feedState.io.observe(x));
+ d.addEventListener('click',feedClick);
+ feedState.keys=e=>{if(e.key==='Escape')closeFeed();if(['ArrowDown','j','PageDown'].includes(e.key)){e.preventDefault();stepFeed(1)}if(['ArrowUp','k','PageUp'].includes(e.key)){e.preventDefault();stepFeed(-1)}};document.addEventListener('keydown',feedState.keys);
+ usage.short++}
+function stepFeed(n){const sc=el('fscroll');if(!sc)return;const sl=sc.querySelectorAll('.fslide');const k=((feedState.idx+n)%sl.length+sl.length)%sl.length;const wrap=Math.abs(k-feedState.idx)>1;const t=sl[k];if(!t)return;t.scrollIntoView({behavior:wrap||matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(sl.length===1||(wrap&&k===feedState.idx))playSlide(k)}
+function stopSlides(){clearTimeout(feedState.timer);feedState.playing=false;stopSpeech();document.querySelectorAll('#feed video').forEach(v=>{v.pause()})}
+function playSlide(i){stopSlides();const sl=document.querySelector(`#feed .fslide[data-i="${i}"]`);if(!sl)return;const s=S.find(x=>x.id===sl.dataset.id);const bars=[...sl.querySelectorAll('.fbars b')];bars.forEach(b=>{b.style.transition='none';b.style.width='0'});
+ if(!feedState.started)return;feedState.playing=true;
+ if(s.video){const v=sl.querySelector('video');v.currentTime=0;v.muted=feedState.muted;const b=bars[0];v.ontimeupdate=()=>{b.style.width=(v.currentTime/(v.duration||19)*100)+'%'};v.onended=()=>{done.add(s.id+':short');feedState.timer=setTimeout(()=>stepFeed(1),600)};v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});return}
+ const sc=[s.scenes[0],s.scenes[1],s.scenes[s.scenes.length-1]];const cap=sl.querySelector('.fcap');
+ const show=j=>{sl.querySelectorAll('.fscene').forEach(n=>n.classList.toggle('on',+n.dataset.j===j));bars.forEach((b,k)=>{b.style.transition='none';b.style.width=k<j?'100%':'0'});const b=bars[j];requestAnimationFrame(()=>{b.style.transition='width 3.4s linear';b.style.width='100%'})};
+ const finish=()=>{done.add(s.id+':short');if(feedState.playing)feedState.timer=setTimeout(()=>stepFeed(1),700)};
+ if(feedState.muted||!synth){let j=0;const tick=()=>{if(!feedState.playing)return;if(j>=sc.length){finish();return}show(j);j++;feedState.timer=setTimeout(tick,3600)};tick();return}
+ const tok=++speakToken;try{synth.cancel()}catch(x){}const[v1]=pickVoices();const say=t=>new Promise(r=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';if(v1)u.voice=v1;u.onend=u.onerror=()=>r();setTimeout(r,12000);try{synth.speak(u)}catch(x){r()}});
+ (async()=>{for(let j=0;j<sc.length;j++){if(tok!==speakToken||!feedState.playing)return;show(j);await Promise.all([say(sc[j][0]+'. '+sc[j][1]),new Promise(r=>setTimeout(r,3400))])}if(tok===speakToken)finish()})()}
+function feedClick(e){const t=e.target;
+ if(t.closest('[data-fclose]'))return closeFeed();
+ if(t.closest('[data-fstart]')){feedState.started=true;t.closest('[data-fstart]').remove();playSlide(feedState.idx);return}
+ const m=t.closest('[data-fmute]');if(m){feedState.muted=!feedState.muted;m.textContent=feedState.muted?'Sound off':'Sound on';if(feedState.started)playSlide(feedState.idx);return}
+ const st=t.closest('[data-fstep]');if(st){if(!feedState.started){feedState.started=true;const f=document.querySelector('[data-fstart]');if(f)f.remove()}stepFeed(+st.dataset.fstep);return}
+ const o=t.closest('[data-fopen]');if(o){const id=o.dataset.fopen,f=o.dataset.ff;closeFeed();location.hash=id+'-'+f;return}
+ const fr=t.closest('.fframe');if(fr&&feedState.started){if(feedState.playing){stopSlides()}else playSlide(feedState.idx)}}
+function closeFeed(){stopSlides();if(feedState.io)feedState.io.disconnect();if(feedState.keys)document.removeEventListener('keydown',feedState.keys);const d=el('feed');if(d)d.remove();document.body.style.overflow=''}
+document.addEventListener('click',e=>{if(e.target.closest('[data-openfeed]'))openFeed()});
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;ask(b.textContent.trim()===b.dataset.q?b.dataset.q:b.dataset.q.replace(/^(short|listen|chart|quiz|read) (\w+)$/,(a,f,id)=>{const map={short:'60s video',listen:'read it to me',chart:'show the data',quiz:'play the game',read:'read'};const s=S.find(x=>x.id===id);return s?`${map[f]} on ${s.fly.toLowerCase()} ${TAGS[s.id][0]}`:a}))});
+
+/* ---------- story ---------- */
+let current=null,currentF='read';
+function storyView(s,f){current=s;currentF=f;opened.add(s.id);document.body.classList.remove('home');document.querySelector('.moment').hidden=false;
+ el('app').innerHTML=`<article class="story"><p class="mwhy">${whyText()}</p><button class="back" id="backBtn">← Edition</button><div class="shead"><div class="sec">${esc(s.section)}</div><div class="fly">${esc(s.fly)}</div><h1>${esc(s.head)}</h1><p class="rubric">${esc(s.rub)}</p><div class="prov">${esc(BYLINE)} · Written once, rendered in ${FORMATS.length} formats</div></div>
+ <div class="fbar" role="tablist" aria-label="Formats"><div class="in">${FORMATS.map(([k,l])=>`<button class="ftab" role="tab" data-f="${k}" aria-selected="${k===f}">${ic(k)}${l}${MOMENTS[moment].lead.includes(k)?'<span class="dot" title="Suggested for your moment"></span>':''}</button>`).join('')}</div></div>
+ <div class="composed" id="composed"></div><div class="stage" id="stage"></div><div class="storydesk" id="storyDesk"></div>
+ <div style="margin-top:40px;border-top:1px solid var(--rule);padding-top:18px"><div class="sec">Next in your edition</div><div class="grid desk" style="margin-top:6px">${order().filter(x=>x.id!==s.id).slice(0,3).map(card).join('')}</div></div></article>`;
+ el('backBtn').onclick=()=>{location.hash='';};
+ el('app').querySelector('.fbar').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;setFormat(b.dataset.f)});
+ deskPanel(deskOf(s.id),el('storyDesk'),s.id);setFormat(f,true);window.scrollTo(0,0)}
+function setFormat(f,first){stopSpeech();currentF=f;usage[f]++;document.querySelectorAll('.ftab').forEach(b=>b.setAttribute('aria-selected',b.dataset.f===f));
+ const lead=MOMENTS[moment].lead.includes(f);el('composed').innerHTML=lead?`<i>Suggested</i> ${esc(FNAME[f])} leads for “${esc(MOMENTS[moment].label)}”.`:`<i>Your choice</i> ${esc(FNAME[f])}. Derived from the same source text as every other format.`;
+ if(['read','info','chart'].includes(f))done.add(current.id+':'+f);renderFormat(current,f,el('stage'),false);try{history.replaceState(null,'','#'+current.id+'-'+f)}catch(e){}}
+
+function renderFormat(s,f,box,compact){
+ if(f==='read')return readView(s,box,compact);
+ if(f==='listen')return listenView(s,box);
+ if(f==='podcast')return podView(s,box);
+ if(f==='info')return infoView(s,box);
+ if(f==='chart')return chartView(s,box);
+ if(f==='short'||f==='long')return filmView(s,box,f);
+ if(f==='quiz')return quizView(s,box)}
+
+function readView(s,box,compact){if(!compact&&jumpPara!=null)depth='standard';const paras=compact?s.body.slice(0,2):depth==='brief'?s.body.slice(0,2):s.body;
+ if(compact){box.innerHTML=`<div class="box" style="background:var(--paper)"><div class="read" style="grid-template-columns:minmax(0,1fr)"><div class="body">${paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div></div></div>`;return}
+ box.innerHTML=`<div class="read"><div><div class="depth"><button class="chip" data-d="brief" aria-pressed="${depth==='brief'}">In brief</button><button class="chip" data-d="standard" aria-pressed="${depth==='standard'}">Full story</button></div><div class="body">${paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div>${depth==='brief'?`<button class="chip" data-d="standard">Continue reading (${s.body.length-2} more paragraphs)</button>`:''}</div><aside class="side"><div class="box"><h4>In brief</h4><ul>${s.brief.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div><div class="kf"><b>${esc(s.kf[0])}</b><span>${esc(s.kf[1])}</span></div><div class="box src"><h4>Sources</h4>${s.src.map(([t,u])=>`<div><a href="${esc(u)}">${esc(t)}</a></div>`).join('')}</div></aside></div>`;
+ box.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{depth=b.dataset.d;readView(s,box,false)});if(jumpPara!=null){const t=box.querySelectorAll('.body p')[jumpPara];jumpPara=null;if(t){t.classList.add('cited');setTimeout(()=>t.scrollIntoView({block:'center',behavior:'smooth'}),120)}}}
+
+function waveHTML(n){return `<div class="wave" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i style="animation-delay:${(i*137%1000)/1000}s"></i>`).join('')}</div>`}
+function playerShell(title,sub){return `<div class="player"><div class="ptop"><button class="bigplay" data-act="play" aria-label="Play">${ic('play')}</button><div><div class="ptitle">${title}</div><div class="psub">${sub}</div></div><div class="rate">${[1,1.25,1.5].map(r=>`<button data-r="${r}" aria-pressed="${r===1}">${r}×</button>`).join('')}</div></div>${waveHTML(48)}<div class="transcript" data-t></div>${synth?'':'<div class="note">Your browser has no built-in voices, so the transcript advances on its own.</div>'}<div class="note">Spoken by your device’s built-in voice. In production: a licensed neural voice, generated from the same source text.</div></div>`}
+function wirePlayer(box,items,onLine,fkey,s){let rate=1,playing=false;const pb=box.querySelector('[data-act=play]'),wave=box.querySelector('.wave'),bars=[...wave.children];
+ const set=(p)=>{playing=p;pb.innerHTML=ic(p?'pause':'play');wave.classList.toggle('on',p)};
+ const start=(from=0)=>{set(true);speakQueue(items.slice(from),{rate,onItem:i=>{const k=i+from;onLine(k);const pc=Math.round((k+1)/items.length*bars.length);bars.forEach((b,j)=>b.classList.toggle('done',j<pc))},onEnd:()=>{set(false);done.add(s.id+':'+fkey)}})};
+ pb.onclick=()=>{if(playing){stopSpeech();set(false)}else start(0)};
+ box.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;box.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(playing)start(0)});
+ return start}
+function listenView(s,box){box.innerHTML=playerShell('Read aloud: '+esc(s.head),`${s.min} min · narrated from the source text`);const t=box.querySelector('[data-t]');
+ const paras=[s.head+'. '+s.rub+'.',...s.body];t.innerHTML=paras.map((p,i)=>`<p data-i="${i}">${esc(p)}</p>`).join('');
+ const items=paras.map(p=>({text:p}));const start=wirePlayer(box,items,k=>{t.querySelectorAll('p').forEach(p=>p.classList.toggle('on',+p.dataset.i===k));const a=t.querySelector('p.on');a&&t.scrollTo({top:a.offsetTop-t.offsetTop-20,behavior:'smooth'})},'listen',s);
+ t.onclick=e=>{const p=e.target.closest('p');if(p)start(+p.dataset.i)}}
+function podView(s,box){box.innerHTML=playerShell('The River Review Briefing',`Two voices · ${s.pod.length} exchanges on “${esc(s.head)}”`);const t=box.querySelector('[data-t]');
+ t.innerHTML=s.pod.map(([w,x],i)=>`<div class="line${w==='g'?' g':''}" data-i="${i}"><b>${w==='h'?'Host':'Correspondent'}</b><span>${esc(x)}</span></div>`).join('');
+ const items=s.pod.map(([w,x])=>({text:x,voice:w==='h'?1:2}));const start=wirePlayer(box,items,k=>{t.querySelectorAll('.line').forEach(p=>p.classList.toggle('on',+p.dataset.i===k));const a=t.querySelector('.line.on');a&&t.scrollTo({top:a.offsetTop-t.offsetTop-20,behavior:'smooth'})},'podcast',s);
+ t.onclick=e=>{const p=e.target.closest('.line');if(p)start(+p.dataset.i)}}
+
+/* ---------- explainer film ---------- */
+function art(k,w=320){const R='var(--river)',F='#ff2d3a',P='#ffffff',G='#ffffff55';const A={
+ chat:`<rect x="20" y="30" width="170" height="70" rx="16" fill="${G}"/><rect x="40" y="52" width="110" height="10" rx="5" fill="${P}"/><rect x="40" y="70" width="70" height="10" rx="5" fill="${P}"/><rect x="110" y="120" width="190" height="70" rx="16" fill="${F}"/><rect x="130" y="142" width="140" height="10" rx="5" fill="${P}"/><rect x="130" y="160" width="90" height="10" rx="5" fill="${P}"/>`,
+ cards:`<rect x="20" y="40" width="120" height="150" rx="12" fill="${G}"/><rect x="100" y="25" width="120" height="150" rx="12" fill="#ffffff88"/><rect x="180" y="10" width="120" height="150" rx="12" fill="${P}"/><rect x="196" y="30" width="88" height="50" rx="6" fill="${F}"/><rect x="196" y="95" width="70" height="10" rx="5" fill="#0b2532"/><rect x="196" y="115" width="50" height="16" rx="8" fill="#6f86ff"/>`,
+ shield:`<path d="M160 15l100 35v55c0 55-45 85-100 100C105 190 60 160 60 105V50z" fill="${G}"/><path d="M160 40l75 26v40c0 40-33 62-75 74-42-12-75-34-75-74V66z" fill="${P}"/><path d="M125 110l25 25 45-50" fill="none" stroke="${F}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`,
+ clock:`<circle cx="160" cy="105" r="90" fill="${G}"/><circle cx="160" cy="105" r="70" fill="${P}"/><path d="M160 105V55M160 105l35 20" stroke="#0b2532" stroke-width="10" stroke-linecap="round"/><path d="M160 35a70 70 0 0 1 60 34" stroke="${F}" stroke-width="14" fill="none" stroke-linecap="round"/>`,
+ formats:Array.from({length:8},(_,i)=>`<rect x="${20+(i%4)*72}" y="${30+Math.floor(i/4)*80}" width="60" height="64" rx="10" fill="${i===2?F:i%3?G:P}"/>`).join(''),
+ eye:`<path d="M20 105c40-60 100-80 140-80s100 20 140 80c-40 60-100 80-140 80S60 165 20 105z" fill="${G}"/><circle cx="160" cy="105" r="48" fill="${P}"/><circle cx="160" cy="105" r="22" fill="${F}"/>`,
+ phone:`<rect x="110" y="10" width="100" height="190" rx="18" fill="${P}"/><rect x="122" y="35" width="76" height="22" rx="8" fill="${G}" stroke="#0b2532" stroke-opacity=".2"/><rect x="140" y="68" width="58" height="22" rx="8" fill="${F}"/><rect x="122" y="100" width="66" height="22" rx="8" fill="#6f86ff"/><path d="M30 150h60M230 60h70" stroke="${G}" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 16"/>`,
+ people:`<circle cx="100" cy="70" r="30" fill="${P}"/><path d="M45 190c0-45 25-75 55-75s55 30 55 75z" fill="${P}"/><circle cx="220" cy="70" r="30" fill="${F}"/><path d="M165 190c0-45 25-75 55-75s55 30 55 75z" fill="${F}"/>`,
+ chart:[50,80,65,120,150,175].map((h,i)=>`<rect x="${30+i*46}" y="${195-h}" width="34" height="${h}" rx="4" fill="${i===5?F:i%2?P:G}"/>`).join(''),
+ flow:`<circle cx="50" cy="105" r="28" fill="${P}"/><rect x="120" y="77" width="80" height="56" rx="10" fill="${G}"/><path d="M270 60l35 45-35 45-35-45z" fill="${F}"/><path d="M78 105h42M200 105h35" stroke="${P}" stroke-width="6"/>`,
+ steps:[0,1,2,3,4].map(i=>`<rect x="${20+i*58}" y="${150-i*28}" width="52" height="${40+i*28}" rx="6" fill="${i===4?F:i%2?P:G}"/>`).join(''),
+ coin:`<ellipse cx="160" cy="160" rx="90" ry="26" fill="${G}"/><ellipse cx="160" cy="130" rx="90" ry="26" fill="#ffffff88"/><ellipse cx="160" cy="100" rx="90" ry="26" fill="${P}"/><ellipse cx="160" cy="70" rx="90" ry="26" fill="${F}"/><text x="160" y="79" text-anchor="middle" font-size="28" font-weight="700" fill="#fff" style="stroke:none">£</text>`,
+ layers:[0,1,2,3].map(i=>`<rect x="${40+i*12}" y="${30+i*42}" width="${240-i*24}" height="34" rx="8" fill="${i===3?F:i%2?P:G}"/>`).join('')};
+ return `<svg viewBox="0 0 320 210" width="${w}" aria-hidden="true">${A[k]||A.chat}</svg>`}
+let filmTimer=null;
+function filmView(s,box,f){clearTimeout(filmTimer);
+ if(s.video){const src=f==='short'?'interview-short.mp4':'interview.mp4';box.innerHTML=`<div class="film"><video controls playsinline preload="metadata" poster="interview-poster.jpg" src="${src}"></video></div><p class="stagecap">${f==='short'?'Excerpt (19s)':'Full interview (46s)'}: Chris Huggins, Head of Conversational AI, speaking to LivePerson about Virgin Media’s conversational AI. Real footage, not generated.</p>`;box.querySelector('video').onended=()=>done.add(s.id+':'+f);return}
+ const sc=f==='short'?[...s.scenes.slice(0,2),s.scenes[s.scenes.length-1]]:s.scenes;
+ box.innerHTML=`<div class="film" data-film>${sc.map((x,i)=>`<div class="scene${i===0?' on':''}" data-i="${i}"><div><div class="k">${esc(x[0])}</div><div class="t">${esc(x[1])}</div></div><div class="art">${art(x[2],360)}</div></div>`).join('')}<div class="fctl"><span class="tag">${f==='short'?'60-second cut':'Long-form'} · generated explainer</span><div class="bar"><i></i></div><button data-act="stop" hidden>Pause</button></div><div class="cap" aria-live="polite">${esc(sc[0][1])}</div><button class="filmstart" data-act="go"><span>${ic('play').replace('<svg','<svg width="18" height="18"')} Play ${f==='short'?'60s cut':'film'} with narration</span></button></div><p class="stagecap">Generated in the page from the story’s source text: scenes, captions and voice-over. In production this slot takes a rendered video from the same storyboard.</p>`;
+ const film=box.querySelector('[data-film]'),cap=film.querySelector('.cap'),bar=film.querySelector('.bar i'),go=film.querySelector('[data-act=go]'),st=film.querySelector('[data-act=stop]');
+ const show=i=>{film.querySelectorAll('.scene').forEach(n=>n.classList.toggle('on',+n.dataset.i===i));cap.textContent=sc[i][1];bar.style.width=((i+1)/sc.length*100)+'%'};
+ go.onclick=()=>{go.hidden=true;st.hidden=false;speakQueue(sc.map(x=>({text:x[0]+'. '+x[1]})),{onItem:show,onEnd:()=>{st.hidden=true;go.hidden=false;go.querySelector('span').lastChild.textContent=' Replay';done.add(s.id+':'+f)}})};
+ st.onclick=()=>{stopSpeech();st.hidden=true;go.hidden=false}}
+
+/* ---------- quiz ---------- */
+let gamePts=0;
+function quizView(s,box){let score=0,answered=0,streak=0;box.innerHTML=`<div class="quiz"><p class="csub" style="margin:0">Three questions. 10 points for each right answer, and a 5-point bonus for every answer in a streak.</p><p class="gpts" id="gp"><b>${gamePts}</b> points this edition</p>${s.quiz.map((q,i)=>`<div class="q" data-q="${i}"><h4>${i+1}. ${esc(q[0])}</h4>${q[1].map((o,j)=>`<button data-o="${j}">${esc(o)}</button>`).join('')}<div class="ex" hidden></div></div>`).join('')}<div class="kf" id="qs" hidden></div></div>`;
+ box.querySelectorAll('.q').forEach(qd=>{const q=s.quiz[+qd.dataset.q];qd.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||qd.dataset.done)return;qd.dataset.done=1;answered++;const ok=+b.dataset.o===q[2];if(ok){score++;streak++;gamePts+=10+(streak>1?5:0)}else streak=0;const gp=box.querySelector('#gp');if(gp)gp.innerHTML=`<b>${gamePts}</b> points this edition${streak>1?` · streak of ${streak}`:''}`;b.classList.add(ok?'ok':'no');qd.querySelector(`[data-o="${q[2]}"]`).classList.add('ok');const ex=qd.querySelector('.ex');ex.hidden=false;ex.textContent=(ok?'Right. ':'Not quite. ')+q[3];if(answered===s.quiz.length){const k=box.querySelector('#qs');k.hidden=false;k.innerHTML=`<b>${score}/${s.quiz.length}</b><span>${score===3?'Full marks. Sharp reader badge earned.':'Try the podcast or the chart, then come back for the points.'}</span>`;done.add(s.id+':quiz')}})})}
+
+/* ---------- infographics ---------- */
+function infoView(s,box){const H={
+ compare:()=>`<h3 class="ctitle">Same question, two interfaces</h3><p class="csub">A customer asks to upgrade their broadband. Left: a free-text bot. Right: an agent composing approved components through a trust layer.</p><div class="compare"><div class="phone"><h5>Free-text bot</h5><div class="bub me">Can I get faster broadband?</div><div class="bub">Sure! We have lots of options. Our faster packages range in speed and price depending on your area and contract. You may be eligible for discounts; terms apply. Could you tell me your postcode, current package and what you use the internet for, and whether you also want TV or phone?</div><div class="bub me">Er… what’s the cheapest fast one?</div><div class="bub">Prices vary. Please type your postcode.</div></div><div class="phone"><h5>Trust-layer agent</h5><div class="bub me">Can I get faster broadband?</div><div class="bub">Here are the two upgrades available at your address.</div><div class="pc"><b>Faster fibre</b><span class="p">+£5/mo</span><div class="lock">✓ Price and terms from approved catalogue</div></div><div class="pc"><b>Fastest fibre</b><span class="p">+£12/mo</span><div class="lock">✓ Price and terms from approved catalogue</div></div><div class="qr"><span>Compare speeds</span><span>Upgrade now</span><span>Talk to someone</span></div><div class="steps"><i class="d"></i><i class="d"></i><i></i><i></i></div><div class="note">Step 2 of 4 · sample prices</div></div></div>`,
+ machine:()=>`<h3 class="ctitle">The conversational selling machine</h3><p class="csub">How a sale moves through bots and people. Redrawn from the published case study.</p><div class="flow">${[['Entry point','The page a customer is on sets the opening: installation page, installation conversation.'],['Bots capture intent','100+ purpose-built bots identify what the customer wants and route them.'],['Bots handle the routine','Eligibility, terms and conditions and basket links are automated.'],['Conversation Assist','Mid-chat, advisers are offered the right bot or answer to use next.'],['Human closes','People keep the persuasive, emotional parts of the sale.']].map((x,i)=>`<div class="flowrow"><div class="num${i===4?' f':''}">${i+1}</div><div><h5>${x[0]}</h5><p>${x[1]}</p></div></div>`).join('')}</div>`,
+ eq:()=>`<h3 class="ctitle">Four measures, in order</h3><p class="csub">What to measure before you count the money.</p><div class="eq"><div class="eqc"><h5>1. Escalation rate</h5><div class="frac"><div class="lhs">=</div><div class="n">Unique interactions escalated</div><div class="d">All unique interactions</div></div><p class="note">Can the assistant actually resolve things?</p></div><div class="eqc"><h5>2. Containment by design</h5><div class="frac"><div class="lhs">=</div><div class="n">Journeys reaching their designed end</div><div class="d">Journeys started in targeted flows</div></div><p class="note">Each journey judged alone, even within one session.</p></div><div class="eqc"><h5>3. Continuance</h5><div class="frac"><div class="lhs">=</div><div class="n">Customers continuing at a step</div><div class="d">Customers reaching that step</div></div><p class="note">Where does the flow lose people?</p></div><div class="eqc" style="border-color:var(--flame)"><h5 style="color:var(--flame)">4. Value</h5><div class="frac"><div class="lhs">=</div><div class="n">Contained interactions × avoided cost</div><div class="d">per year</div></div><p class="note">About £3 per contained interaction.</p></div></div>`,
+ arch:()=>`<h3 class="ctitle">A layered chat architecture</h3><p class="csub">The general shape of the cloud set-up behind modern messaging. Redrawn and simplified; no company systems shown.</p><div class="arch">${[['Tier 1 · Client','Website (launcher script, chat widget) and native apps (chat SDK). Both ask the backend to start a chat.'],['Tier 2 · Session service','Validates the user’s token, calls the contact platform to start a chat, returns a participant token and config.'],['Tier 3 · Contact platform','Intent recognition, contact flows, the NLU bot and agent queues.'],['Tier 4 · Participant service','Holds the live connection: send messages and events, subscribe to replies.']].map((x,i)=>`<div class="layer${i===2?' f':''}"><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}</div><p class="note">Flow: client → session service (start) → contact platform (start contact) → token back to client → client talks to the participant service directly.</p>`,
+ flow:()=>`<h3 class="ctitle">A social tariff, checked in the chat</h3><p class="csub">The eligibility journey, redrawn. Failure paths matter as much as the happy one.</p><div class="flow">${[['Customer type and benefit','Quick-select buttons: new or existing customer, which benefit.'],['A few details','Name, date of birth, postcode, checked back with the customer.'],['Explicit consent','No consent, no check: the customer is told why the process cannot continue.'],['Check with the DWP','A secure API call returns eligible or not, in seconds.'],['Tariffs and order','Eligible customers see their tariffs and order in the same chat.']].map((x,i)=>`<div class="flowrow"><div class="num${i===3?' f':''}">${i+1}</div><div><h5>${x[0]}</h5><p>${x[1]}</p></div></div>${i===3?`<div class="fork"><div><b>Details don’t match</b>Explain, retry (up to 2 times)</div><div><b>Benefit not in scope</b>Explain why, offer alternatives</div><div><b>System error</b>Hand to an adviser with context</div></div>`:''}`).join('')}</div>`,
+ loop:()=>`<h3 class="ctitle">The opportunity loop</h3><p class="csub">How conversations become priorities, and priorities become fixes.</p><div class="flow">${[['Raw transcripts','Every conversation, deviation, contained interaction and hand-off.'],['Intelligence layer','Intent volumes, behaviours and resolution rates, structured.'],['Repository of opportunity','Cross-brand; reviewed quarterly for the top blockers to resolution.'],['Experiment and fix','Every experience change is A/B tested before it ships.'],['Feed back','Fixes go into the assistant; wider insights go to other squads.']].map((x,i)=>`<div class="flowrow"><div class="num${i===2?' f':''}">${i+1}</div><div><h5>${x[0]}</h5><p>${x[1]}</p></div></div>`).join('')}<div class="eq" style="margin-top:14px">${[['Build the right thing','Head of department: backlog and stakeholders'],['Build it fast','Senior developer: pace and feedback loop'],['Build the thing right','Designers, developers, testers: quality']].map(x=>`<div class="eqc"><h5>${x[0]}</h5><p class="note" style="margin:0">${x[1]}</p></div>`).join('')}</div></div>`};
+ box.innerHTML=`<div style="max-width:1000px">${H[s.info]()}</div>`}
+
+/* ---------- charts ---------- */
+function chartView(s,box){
+ if(s.chart==='sell'){const rows=[['Digital sales conversion (up to)',42,'%'],['Customer satisfaction',86,'%'],['Higher agent efficiency',35,'%'],['Lower cost per acquisition',29,'%'],['Sales via conversation',20,'%'],['Incremental sales (more than)',20,'%']];
+  box.innerHTML=`<div class="panel"><div><h3 class="ctitle">Satisfaction held at 86% while conversion rose to 42%</h3><p class="csub">Outcomes of Virgin Media’s bots-plus-humans programme, per cent</p>${rows.map((r,i)=>`<div class="hbar${i===0?' hi':''}"><span>${r[0]}</span><div class="tr"><i data-w="${r[1]}"></i></div><b>${r[1]}${r[2]}</b></div>`).join('')}<p class="note">Source: LivePerson case study, “Building Virgin Media’s conversational selling machine”.</p></div><div class="ctl"><div class="kf" style="display:block"><div class="big">+83%</div><span>conversion uplift from a separate programme of A/B tests</span></div><div class="kf" style="display:block"><div class="big" style="color:var(--flame)">1 in 5</div><span>sales now come through conversational channels</span></div></div></div>`;
+  requestAnimationFrame(()=>box.querySelectorAll('.tr i').forEach(i=>i.style.width=i.dataset.w+'%'));return}
+ if(s.chart==='units'){box.innerHTML=`<div class="panel"><div><h3 class="ctitle">Fewer than one in eleven eligible homes uses a social tariff</h3><p class="csub">6.2m UK households on Universal Credit, 2025. Each square is 62,000 households.</p><div class="units" id="units"></div><p class="note" style="margin-top:12px">Source: Ofcom, via ISPreview (February 2026). Universal Credit households used as the eligible base.</p></div><div class="ctl"><div class="kf" style="display:block"><div class="big" style="color:var(--flame)">532,000</div><span>households on social tariffs, June 2025</span></div><div class="kf" style="display:block"><div class="big">+26,000</div><span>a year earlier: 506,000 (June 2024)</span></div><div class="kf" style="display:block"><div class="big">8.6%</div><span>take-up: 532,000 ÷ 6.2m</span></div></div></div>`;
+  el('units').innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<9?'f':''}" title="${i<9?'On a social tariff':'Eligible, not on one'}"></i>`).join('');return}
+ if(s.chart==='mix'){const tot=Object.values(usage).reduce((a,b)=>a+b,0);const mx=Math.max(1,...Object.values(usage));const dn=done.size;const op=Math.max(1,opened.size);
+  box.innerHTML=`<div class="panel"><div><h3 class="ctitle">How you have read this edition so far</h3><p class="csub">Live from this session: formats opened, across all stories. Nothing leaves your device.</p>${FORMATS.map(([k,l])=>`<div class="hbar${MOMENTS[moment].lead.includes(k)?' hi':''}"><span>${l}</span><div class="tr"><i data-w="${usage[k]/mx*100}"></i></div><b>${usage[k]}</b></div>`).join('')}<p class="note">Highlighted bars are the formats suggested for your moment. In production, this is the signal that tunes which format leads for whom.</p></div><div class="ctl"><div class="kf" style="display:block"><div class="big">${tot}</div><span>format views this session</span></div><div class="kf" style="display:block"><div class="big" style="color:var(--flame)">${dn}</div><span>formats completed: read, heard, watched or answered. The north-star metric: comprehension by design.</span></div><div class="kf" style="display:block"><div class="big">${opened.size}/${S.length}</div><span>stories opened</span></div></div></div>`;
+  requestAnimationFrame(()=>box.querySelectorAll('.tr i').forEach(i=>i.style.width=i.dataset.w+'%'));return}
+ if(s.chart==='calc'){box.innerHTML=`<div class="panel"><div><h3 class="ctitle" id="cT"></h3><p class="csub">Cumulative avoided cost, £m, by year. Move the sliders to test the assumptions.</p><div class="fig" id="cF"><svg></svg></div></div><div class="ctl"><label><span>Interactions a year <output id="o1"></output></span><input type="range" id="r1" min="1" max="20" step="0.5" value="9"></label><label><span>Containment <output id="o2"></output></span><input type="range" id="r2" min="10" max="70" step="1" value="40"></label><label><span>Avoided cost per contained interaction <output id="o3"></output></span><input type="range" id="r3" min="1" max="6" step="0.25" value="3"></label><label><span>Years <output id="o4"></output></span><input type="range" id="r4" min="1" max="10" step="1" value="10"></label><div class="kf" style="display:block"><div class="big" id="cBig"></div><span id="cSum"></span></div><button class="chip" id="cReset">Reset to Chris’s assumptions</button></div></div>`;
+  const f=el('cF'),svg=f.querySelector('svg');const R=[1,2,3,4].map(i=>el('r'+i));
+  const draw=()=>{const n=+R[0].value,c=+R[1].value/100,v=+R[2].value,y=+R[3].value;const per=n*c*v;const tot=per*y;
+   el('o1').textContent=n+'m';el('o2').textContent=Math.round(c*100)+'%';el('o3').textContent='£'+v.toFixed(2);el('o4').textContent=y;
+   el('cBig').textContent='£'+tot.toFixed(tot<10?1:0)+'m';el('cSum').textContent=`${n}m × ${Math.round(c*100)}% × £${v.toFixed(2)} = £${per.toFixed(1)}m a year, for ${y} year${y>1?'s':''}`;
+   el('cT').textContent=Math.abs(n-9)<.01&&Math.abs(c-.4)<.001&&Math.abs(v-3)<.01&&y===10?'Ten years of containment adds up to £108m':'Your assumptions: £'+tot.toFixed(0)+'m over '+y+' year'+(y>1?'s':'');
+   const W=f.clientWidth,H=f.clientHeight,m={l:46,r:16,t:30,b:34};const iw=W-m.l-m.r,ih=H-m.t-m.b;const top=Math.max(120,Math.ceil(per*10/40)*40);const sy=x=>m.t+ih-x/top*ih;const bw=iw/10;
+   let g='';for(let t=0;t<=top;t+=top/4)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${sy(t)}" y2="${sy(t)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${sy(t)+4}" text-anchor="end" font-size="13" fill="var(--muted)">${Math.round(t)}</text>`;
+   for(let i=1;i<=10;i++){const val=per*i,x=m.l+(i-1)*bw+bw*.14,w=bw*.72,on=i<=y;g+=`<rect x="${x}" y="${sy(val)}" width="${w}" height="${sy(0)-sy(val)}" rx="3" fill="${on?(i===y?'var(--flame)':'var(--river)'):'var(--paper2)'}"/>`;if(W>=520||i%2===0)g+=`<text x="${x+w/2}" y="${H-12}" text-anchor="middle" font-size="13" fill="var(--muted)">Y${i}</text>`}
+   const lx=m.l+(y-1)*bw+bw/2;g+=`<text x="${Math.min(Math.max(lx,m.l+40),W-m.r-40)}" y="${sy(tot)-10}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--flame)">£${tot.toFixed(0)}m</text>`;svg.innerHTML=g};
+  R.forEach(r=>r.oninput=draw);el('cReset').onclick=()=>{R[0].value=9;R[1].value=40;R[2].value=3;R[3].value=10;draw()};const ro=new ResizeObserver(draw);ro.observe(f);return}
+ if(s.chart==='timeline'){const E=[['Rules',2016,2019.5,'Decision trees wired to APIs'],['Understanding',2019.5,2023,'NLU, intents, async messaging'],['Generative',2023,2025.5,'LLMs augment; move to AWS'],['Agentic',2025.5,2027,'Agents plan, call tools']];const M=[[2016,'Joins Virgin Media to build virtual assistants'],[2022,'Live chat → async messaging'],[2022.5,'Talk: automation lifts conversion to 42%'],[2023.6,'Digiday award, best e-commerce tech'],[2024.2,'Messaging moves to Amazon Connect and Lex'],[2024.8,'VMO2 Innovation Leader Award'],[2026,'Agentic design; 18m+ interactions a year']];
+  box.innerHTML=`<h3 class="ctitle">Four eras of conversational AI, 2016–2026</h3><p class="csub">Each era augmented the last. Milestones from Chris Huggins’s career.</p><div class="fig" id="tF" style="min-height:420px"><svg></svg></div>`;const f=el('tF'),svg=f.querySelector('svg');
+  const draw=()=>{const W=f.clientWidth,H=f.clientHeight;const narrow=W<640;const x0=16,x1=W-16;const sx=t=>x0+(t-2016)/(2027-2016)*(x1-x0);let g='';const by=narrow?40:60,bh=narrow?44:56;
+   E.forEach((e,i)=>{const a=sx(e[1]),b=sx(e[2]);g+=`<rect x="${a}" y="${by}" width="${b-a-3}" height="${bh}" rx="6" fill="${i===3?'var(--flame)':'var(--river)'}" opacity="${.55+i*.15}"/><text x="${a+6}" y="${by+(narrow?27:24)}" font-size="${narrow?11:15}" font-weight="700" fill="#fff" style="stroke:none">${(b-a)>e[0].length*(narrow?7.2:9)+10?e[0]:({Rules:'Rules',Understanding:'NLU',Generative:'GenAI',Agentic:'Agents'})[e[0]]}</text>${narrow||(b-a)<e[3].length*6.6+16?'':`<text x="${a+8}" y="${by+44}" font-size="13" fill="#fff" style="stroke:none">${e[3]}</text>`}`});
+   for(let y=2016;y<=2026;y+=narrow?2:1)g+=`<text x="${sx(y)}" y="${by-10}" font-size="13" fill="var(--muted)" text-anchor="${y===2016?'start':'middle'}">${y}</text>`;
+   const ly0=by+bh+(narrow?16:30),step=(H-ly0-(narrow?30:10))/M.length;M.forEach((m,i)=>{const x=sx(m[0]),y=ly0+i*step+step/2;const right=x+12+m[1].length*7.4<W;const tx=narrow?x0:(right?x+12:x-12),ty=narrow?y+22:y+5,an=narrow||right?'start':'end';g+=`<line x1="${x}" x2="${x}" y1="${by+bh}" y2="${y}" stroke="var(--rule)"/><circle cx="${x}" cy="${y}" r="6" fill="${i===M.length-1?'var(--flame)':'var(--ink)'}"/><text x="${tx}" y="${ty}" font-size="${narrow?13:14}" text-anchor="${an}" fill="var(--ink)">${m[1]}</text>`});svg.innerHTML=g};
+  const ro=new ResizeObserver(draw);ro.observe(f);return}
+ if(s.chart==='rhythm'){const R=[['Daily stand-up',1,'var(--muted)'],['Weekly sprint',7,'var(--river)'],['Fortnightly show-and-tell',14,'var(--flame)'],['Quarterly opportunity review',91,'var(--ink)']];
+  box.innerHTML=`<h3 class="ctitle">A team that runs on four clocks</h3><p class="csub">Each dot is one ceremony across a quarter (13 weeks). The fast loops feed the slow one.</p><div class="fig" id="rF" style="min-height:300px"><svg></svg></div>`;const f=el('rF'),svg=f.querySelector('svg');
+  const draw=()=>{const W=f.clientWidth,H=f.clientHeight;const lw=W<560?0:220;const x0=lw+12,x1=W-12;const rh=(H-20)/R.length;let g='';
+   R.forEach((r,i)=>{const y=10+rh*i+rh/2+(lw?0:8);if(lw)g+=`<text x="0" y="${y+5}" font-size="14" fill="var(--ink)">${r[0]}</text>`;else g+=`<text x="${x0}" y="${y-14}" font-size="13" fill="var(--muted)">${r[0]}</text>`;g+=`<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="var(--rule)"/>`;for(let d=0;d<91;d+=r[1]){if(r[1]===1&&[5,6].includes(d%7))continue;const x=x0+(d+(r[1]===91?90:0))/91*(x1-x0);g+=`<circle cx="${x}" cy="${y}" r="${r[1]===1?2.5:r[1]===91?9:5}" fill="${r[2]}"/>`}});svg.innerHTML=g};
+  const ro=new ResizeObserver(draw);ro.observe(f);return}}
+
+/* ---------- drawers ---------- */
+function drawer(html){el('drawer').innerHTML=`<div class="drawer" id="dw"><div class="in" role="dialog" aria-modal="true">${html}</div></div>`;const d=el('dw');d.onclick=e=>{if(e.target===d||e.target.closest('.x'))el('drawer').innerHTML=''};d.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){el('drawer').innerHTML=''}})}
+const showHow=()=>drawer(`<button class="x">Close</button><div class="sec">How it works</div><h2>One source, many formats, composed for the moment</h2><p class="csub">The prototype is built the way a production system would be, so each layer can be swapped for the real service.</p><div class="arch">${[['1 · Source story','Written once as structured data: headline, rubric, paragraphs, key figure, data series, sources, podcast script, storyboard and quiz. Journalists edit this, not the formats.'],['2 · Format renderers','Eight renderers turn the source into Read, Listen, Podcast, Infographic, Data, 60s video, Long video and Test yourself. Here they run in the browser; in production, neural text-to-speech, a video pipeline and a chart service.'],['3 · Context signals','Time of day, day of week and the reader’s own choice. In production: device, connection, motion (walking or still), listening history and depth preference, all consented.'],['4 · Composer (GenUI)','Chooses the lead format and the front-page layout: an audio briefing on the move, figures and films when sitting comfortably, three-line briefs on a quick break.'],['5 · Trust layer','The composer can only arrange approved components; it cannot rewrite a fact. Every view says why it was chosen and lets the reader overrule it. Every format links back to the source.'],['6 · Measurement','Comprehension by design: did the reader finish the story in some format? Format mix by moment tunes the composer. Every layout change is A/B tested.']].map((x,i)=>`<div class="layer${i===4?' f':''}"><b>${x[0].split(' · ')[1]}</b><p>${x[1]}</p></div>`).join('')}</div><h3 style="font-size:24px;margin-top:22px">From prototype to product</h3><div class="box" style="margin-top:10px"><ul><li>Swap browser voices for licensed neural voices, cached per story and voice.</li><li>Render explainer storyboards to video with a generation pipeline, with editorial sign-off before publishing.</li><li>Generate charts from the story’s data series against a house style, with values checked by the desk.</li><li>Run the composer as a model over consented signals, limited to approved layouts.</li><li>Report comprehension by design per story, format and segment.</li></ul></div>`);
+const showLab=()=>{const tot=Object.values(usage).reduce((a,b)=>a+b,0);drawer(`<button class="x">Close</button><div class="sec">Edition lab</div><h2>What this session is telling the composer</h2><p class="csub">Live and local: nothing is sent anywhere.</p><div class="tiles"><div class="tile"><b>${opened.size}/${S.length}</b><span>stories opened</span></div><div class="tile"><b>${tot}</b><span>format views</span></div><div class="tile"><b style="color:var(--flame)">${done.size}</b><span>formats completed (comprehension by design)</span></div><div class="tile"><b>${deskReferrals}</b><span>desk answers that sent a reader to the article or subscription</span></div><div class="tile"><b>${esc(MOMENTS[moment].label)}</b><span>${manual?'moment you chose':'moment inferred from the time'}</span></div></div><div id="labChart"></div><h3 style="font-size:24px;margin-top:18px">Experiments this composer would run</h3><div class="box" style="margin-top:10px"><ul><li>On the move: podcast lead vs read-aloud lead. Measure: completion.</li><li>Sitting comfortably: key-figure cards vs chart thumbnails. Measure: stories opened.</li><li>Quick break: 60s film vs three-line brief. Measure: return visits.</li><li>Quiz after a story vs none. Measure: recall a day later.</li></ul></div>`);chartView(S[0],el('labChart'))};
+
+/* ---------- desks: approved FAQ answers only ---------- */
+const DESKS=[
+{id:'tech',name:'Technology desk',short:'Tech',mark:'T',stories:['genui','agents'],covers:'Generative interfaces, agents, ten years of virtual assistants',faq:[
+ {id:'tech-trust',q:'What is the trust layer?',kw:'trust layer brand component control compliance',a:'The brand owns the components and the agent only chooses among them. Prices, eligibility rules and legal wording live inside pre-approved building blocks, so compliance is designed in rather than checked afterwards.',s:'genui',p:2},
+ {id:'tech-textbox',q:'Why replace the text box?',kw:'text box chatbot interface genui generative screen typing',a:'Rather than replying in paragraphs, an agent assembles the screen itself: a product card when the customer is comparing, a step tracker while they wait, two buttons when only two answers make sense.',s:'genui',p:1},
+ {id:'tech-price',q:'Can the model rewrite a price?',kw:'price rewrite model hallucinate change terms discount',a:'No. The model decides which approved block to show, and when, but it cannot rewrite what is inside it.',s:'genui',p:2},
+ {id:'tech-agents',q:'How did bots become agents?',kw:'agent agentic bots became evolution plan tools route',a:'Instead of following a scripted flow, an agent plans its own route to the customer’s goal and calls tools as it goes.',s:'agents',p:3},
+ {id:'tech-scale',q:'How many interactions do the assistants handle?',kw:'how many interactions volume scale year 18m',a:'More than 18m interactions a year.',s:'agents',p:4}]},
+{id:'biz',name:'Business desk',short:'Business',mark:'B',stories:['sell','squad'],covers:'Conversational commerce, teams and how products get built',faq:[
+ {id:'biz-sell',q:'How did the bot learn to sell?',kw:'bot sell selling sales bots conversation assist advisers liveperson',a:'More than 100 purpose-built bots captured what customers wanted and handled parts of the sale, while Conversation Assist suggested the right bot or answer to human advisers mid-conversation.',s:'sell',p:1},
+ {id:'biz-results',q:'What results did it deliver?',kw:'results conversion cost acquisition satisfaction csat 42 outcome',a:'Conversion of up to 42%, a 29% lower cost per acquisition, 35% higher agent efficiency and satisfaction holding at 86%. One sale in five now comes through conversation.',s:'sell',p:2},
+ {id:'biz-messaging',q:'Why move from live chat to messaging?',kw:'live chat messaging async asynchronous commute signal tunnel',a:'Most chats happened on the commute. Asynchronous messaging let a conversation pause in a tunnel and resume at home.',s:'sell',p:0},
+ {id:'biz-squad',q:'What is a squad?',kw:'squad team structure organisation brands',a:'A single team spanning sales, home movers and retentions across both brands, rather than separate teams duplicating effort.',s:'squad',p:0},
+ {id:'biz-priorities',q:'How do you decide what to build?',kw:'decide build priorities prioritise backlog transcripts repository opportunity data',a:'From data rather than opinion. Transcripts are mined into an intelligence layer, and the biggest blockers to resolution go into a repository of opportunity reviewed each quarter.',s:'squad',p:2}]},
+{id:'econ',name:'Economics desk',short:'Economics',mark:'E',stories:['contain','tariffs'],covers:'Measuring machines, broadband and poverty',faq:[
+ {id:'econ-cbd',q:'What is containment by design?',kw:'containment design measure journey outcome end point',a:'Success means a conversation reached the outcome its journey was designed for, such as an order, not merely that it avoided a human. Each journey in a session is judged on its own.',s:'contain',p:2},
+ {id:'econ-value',q:'How is the £108m calculated?',kw:'108 value calculated money saving cost avoided sums',a:'About 9m interactions a year, 40% contained and about £3 saved per contained interaction, over a decade.',s:'contain',p:4},
+ {id:'econ-trap',q:'Why is a plain containment rate misleading?',kw:'containment rate misleading game wrong deflection',a:'It counts conversations that never reach a human, so a bot that refuses to hand over, or confuses people until they leave, scores well.',s:'contain',p:0},
+ {id:'econ-takeup',q:'How many households use social tariffs?',kw:'how many households social tariff tariffs take-up ofcom universal credit',a:'532,000 in June 2025, according to Ofcom: under 9% of the 6.2m households on Universal Credit.',s:'tariffs',p:0},
+ {id:'econ-why',q:'Why is take-up so low?',kw:'why low take-up few people so few cheap broadband sign up friction paperwork eligibility letter',a:'Friction. Proving eligibility has meant finding a benefit letter, photographing it and waiting for a check, and each step is a chance to give up.',s:'tariffs',p:1}]}];
+/* follow-ups: extra approved answers, and the approved next questions for each answer */
+[['tech',{id:'tech-speed',q:'How fast does it need to be?',kw:'fast speed seconds slow quick latency first useful action',a:'Under three seconds before a customer sees the first useful action, on the reasoning that a slow assistant feels like a stupid one.',s:'genui',p:3}],
+ ['tech',{id:'tech-overrule',q:'Can readers overrule the layout?',kw:'overrule change choose layout control trust reader rearrange why',a:'Yes. Every view says how it was composed and lets the reader choose another. The bet is that readers will trust a page that rearranges itself if they can see why and overrule it.',s:'genui',p:5}],
+ ['tech',{id:'tech-llm',q:'What did large language models change?',kw:'large language models llm change augment third era intents knowledge',a:'They augmented the existing estate rather than replacing it: handling harder intents, pulling details out of free text and drafting answers from unstructured knowledge.',s:'agents',p:2}],
+ ['biz',{id:'biz-context',q:'Why does context matter so much?',kw:'context signals behaviour behavioural page arriving installation comparing',a:'Online behaviour sets the conversation. A customer arriving from an installation page gets an installation conversation; one comparing bundles gets a comparison.',s:'sell',p:3}],
+ ['biz',{id:'biz-roles',q:'Who does what in the squad?',kw:'roles who does what head developer designers testers responsibilities',a:'The head of department decides what to build, a senior developer runs the day-to-day, and designers, developers and testers own quality. Stand-ups, one-week sprints and fortnightly show-and-tells keep the rhythm.',s:'squad',p:1}],
+ ['econ',{id:'econ-measure',q:'What should be measured instead?',kw:'measure instead better metric escalation rate barometer',a:'Start with the escalation rate: unique interactions escalated, divided by all unique interactions. It shows whether the assistant can actually resolve things.',s:'contain',p:1}],
+ ['econ',{id:'econ-fix',q:'How does the new journey work?',kw:'journey work new route chat check eligibility dwp api consent order',a:'Inside a chat, a customer says which benefit they receive and gives a few details. After explicit consent, the assistant checks eligibility with the Department for Work and Pensions through a secure API, and the customer can order in the same conversation.',s:'tariffs',p:2}],
+ ['econ',{id:'econ-fail',q:'What happens if the check fails?',kw:'fail fails failure check wrong mistyped retry human adviser',a:'Each failure has its own explanation and next step. Mistyped details get up to two retries before a human adviser steps in, carrying the conversation’s context so nothing has to be repeated.',s:'tariffs',p:3}]
+].forEach(([d,f])=>DESKS.find(x=>x.id===d).faq.push(f));
+const NEXT={'tech-trust':['tech-price','tech-overrule','tech-speed'],'tech-textbox':['tech-trust','tech-speed'],'tech-price':['tech-trust','tech-overrule'],'tech-agents':['tech-llm','tech-scale'],'tech-scale':['tech-agents','tech-llm'],'tech-speed':['tech-textbox','tech-overrule'],'tech-overrule':['tech-trust','tech-textbox'],'tech-llm':['tech-agents','tech-scale'],
+ 'biz-sell':['biz-results','biz-context','biz-messaging'],'biz-results':['biz-sell','biz-context'],'biz-messaging':['biz-sell','biz-results'],'biz-context':['biz-results','biz-sell'],'biz-squad':['biz-roles','biz-priorities'],'biz-priorities':['biz-roles','biz-squad'],'biz-roles':['biz-priorities','biz-squad'],
+ 'econ-cbd':['econ-measure','econ-value','econ-trap'],'econ-value':['econ-cbd','econ-trap'],'econ-trap':['econ-measure','econ-cbd'],'econ-measure':['econ-cbd','econ-value'],'econ-takeup':['econ-why','econ-fix'],'econ-why':['econ-fix','econ-takeup'],'econ-fix':['econ-fail','econ-takeup'],'econ-fail':['econ-fix','econ-why']};
+const faqById=id=>DESKS.flatMap(d=>d.faq).find(f=>f.id===id);
+const nextFor=(f,asked)=>(NEXT[f.id]||[]).map(faqById).filter(x=>x&&!asked.has(x.id));
+const deskOf=id=>DESKS.find(d=>d.stories.includes(id))||DESKS[0];
+const MODES=[['text','Text'],['voice','Voice'],['presence','Presence']];
+const STOP=new Set('a an the and or but of to in on for with is are was were be been it its this that what why how who whom which do does did can could would should will i you me my your we our they their them about tell explain me please there here than then so as at by from into not no yes if just really mean means'.split(' '));
+const toks=t=>String(t).toLowerCase().replace(/[’']/g,"'").match(/[a-z0-9£%]+/g)?.filter(w=>(w.length>2||w==='ui'||w==='ai')&&!STOP.has(w)).map(w=>w.replace(/(ies)$/,'y').replace(/s$/,''))||[];
+const sents=p=>p.match(/[^.!?]+[.!?]+(\s|$)/g)?.map(x=>x.trim())||[p];
+let deskReferrals=0,jumpPara=null;
+function matchFaq(desk,q){const qw=[...new Set(toks(q))];if(!qw.length)return null;let best=null,bs=0;
+ desk.faq.forEach(f=>{const fw=new Set([...toks(f.q),...toks(f.kw)]);let n=0;qw.forEach(w=>{if([...fw].some(v=>v===w||(w.length>=4&&v.length>=4&&v.slice(0,4)===w.slice(0,4))))n++});const sc=n/Math.max(2,qw.length);if(n>=1&&sc>bs){bs=sc;best=f}});
+ return bs>=0.34?best:null}
+function teaser(p){const w=p.split(' ');return w.slice(0,26).join(' ')+(w.length>26?'…':'')}
+function speakable(m,desk){if(!m.f)return `The ${desk.name} only answers its approved questions. Pick one from the list.`;const s=S.find(x=>x.id===m.f.s);const nx=(m.next||[])[0];return `${m.f.a} Source: ${s.head}, paragraph ${m.f.p+1}.${nx?` You could also ask: ${nx.q}`:''}`}
+function avatar(desk,big){return `<span class="dav${big?' big':''}" aria-hidden="true"><b>${desk.mark}</b></span>`}
+function ansHTML(m,desk,last){
+ if(!m.f)return `<div class="dans"><p>The ${esc(desk.name)} only answers questions its editors have approved, so it won’t answer this one from outside its reporting.</p><p class="dmeta">Try one of these:</p><div class="qchips" style="margin-top:6px">${desk.faq.map(f=>`<button class="chip" data-gq="${esc(f.q)}">${esc(f.q)}</button>`).join('')}</div><div class="dtrust ok">No answer generated · approved FAQs only</div></div>`;
+ const f=m.f,s=S.find(x=>x.id===f.s);
+ return `<div class="dans">${m.fu?`<p class="dmeta">Follow-up to “${esc(m.fu)}” · matched to <b>${esc(f.q)}</b></p>`:m.again?`<p class="dmeta">Same source as the last answer</p>`:m.closest?`<p class="dmeta">Closest approved question: <b>${esc(f.q)}</b></p>`:''}<p class="dansw">${esc(f.a)}</p>
+ <div class="dsrc"><div class="dsrch"><span class="dlock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span>Source · <b>${esc(s.head)}</b> · paragraph ${f.p+1}</span><span class="dbadge">Subscriber article</span></div><blockquote>${esc(teaser(s.body[f.p]))}</blockquote>
+ <div class="dcta"><button class="open dread" data-open="${s.id}" data-f="read" data-para="${f.p}">Read paragraph ${f.p+1} in full</button><button class="chip dsubs" data-src="${esc(f.id)}">Subscribe to read on</button></div></div>
+ <div class="dtrust">Approved answer ${esc(f.id)} · cites 1 paragraph · links back to the article · <button class="dflag">Flag this answer</button></div>${last&&m.next&&m.next.length?`<div class="dfu"><span class="dclabel">Ask a follow-up</span><div class="qchips">${m.next.map(x=>`<button class="chip fu" data-gq="${esc(x.q)}">${esc(x.q)}</button>`).join('')}</div></div>`:''}</div>`}
+function deskPanel(desk,box,pref){const st={log:[],mode:'text'};
+ const faqs=pref?[...desk.faq.filter(f=>f.s===pref),...desk.faq.filter(f=>f.s!==pref)]:desk.faq;
+ const draw=()=>{stopSpeech();box.innerHTML=`<div class="desk"><div class="dhead">${avatar(desk,st.mode==='presence')}<div><div class="sec" style="margin:0 0 4px">Ask the desk</div><h3>${esc(desk.name)}</h3><p class="dmeta">Answers its editors’ approved questions only, each cited to the article and paragraph it came from.</p></div></div>
+ <div class="drow"><div class="dseg" role="group" aria-label="Format">${MODES.map(([k,l])=>`<button data-mode="${k}" aria-pressed="${st.mode===k}">${l}</button>`).join('')}</div></div>
+ ${st.mode==='presence'?`<div class="pres"><div class="pring">${avatar(desk,true)}</div><div class="pcap" aria-live="polite">${st.log.length?'Tap “Speak again” to replay the last answer':'Pick a question and the desk answers aloud, with captions'}</div><p class="dmeta">Presence is an animated voice mark, not a photoreal face.</p></div>`:''}
+ <div class="dlog">${st.log.map((m,i)=>`<div class="dq">${esc(m.q)}</div>${ansHTML(m,desk,i===st.log.length-1)}`).join('')}</div>
+ <div class="dfaq"><div class="dclabel">Approved questions</div><div class="qchips" style="margin-top:4px">${faqs.map(f=>`<button class="chip" data-gq="${esc(f.q)}">${esc(f.q)}</button>`).join('')}</div></div>
+ <form class="dform"><input type="text" autocomplete="off" aria-label="Ask the ${esc(desk.name)}" placeholder="${st.log.some(m=>m.f)?'Ask a follow-up, like “why?” or “tell me more”':'Or type a question; it is matched to the approved list'}"><button class="send" type="submit" aria-label="Ask">${ic('play')}</button></form>
+ ${st.log.length&&st.mode!=='text'?'<button class="chip dagain">Speak again</button>':''}</div>`;
+  const log=box.querySelector('.dlog');if(log&&st.log.length&&st.fresh){const last=[...log.querySelectorAll('.dq')].pop();if(last)last.scrollIntoView({block:'nearest'})}st.fresh=false};
+ const say=()=>{const m=st.log[st.log.length-1];if(!m||st.mode==='text')return;const t=speakable(m,desk);const cap=box.querySelector('.pcap');const ring=box.querySelector('.dav.big');const parts=sents(t).map(x=>({text:x,voice:1}));if(ring)ring.classList.add('on');speakQueue(parts,{onItem:i=>{if(cap)cap.textContent=parts[i].text},onEnd:()=>{if(ring)ring.classList.remove('on')}})};
+ const asked=new Set();
+ const MORE=/^(and\??|more|go on|tell me more|keep going|what else|anything else|continue|and then\??|then what\??)[.!?]*$/i,SRC=/(source|where.{0,6}(that|this|it).{0,10}(from|come)|which (article|paragraph|story)|cite|citation|proof|evidence)/i,ANA=/\b(that|this|it|they|them|those|these|why|how|so)\b/i;
+ const run=q=>{q=q.trim();if(!q)return;const prev=[...st.log].reverse().find(m=>m.f);let f=null,meta={};
+  const poolFor=pf=>{const seen=new Set(),out=[];[...nextFor(pf,asked),...desk.faq.filter(x=>x.s===pf.s&&x.id!==pf.id&&!asked.has(x.id))].forEach(x=>{if(!seen.has(x.id)){seen.add(x.id);out.push(x)}});return out};
+  const exact=desk.faq.find(x=>x.q===q);
+  if(exact)f=exact;
+  else if(prev&&(MORE.test(q)||!toks(q).length)){f=poolFor(prev.f)[0]||null;if(f)meta.fu=prev.f.q}
+  else if(prev&&SRC.test(q)&&toks(q).length<=4){f=prev.f;meta.again=true}
+  else{f=matchFaq(desk,q);
+   if(prev){const pool=poolFor(prev.f),ana=ANA.test(q);
+    const g=matchFaq({faq:pool},q)||(ana&&!f?(matchFaq({faq:pool},q+' '+prev.f.kw)||pool[0]||null):null);if(g&&(!f||ana||toks(q).length<=4)){f=g;meta.fu=prev.f.q}}
+   if(f&&!meta.fu)meta.closest=true}
+  if(f)asked.add(f.id);
+  st.log.push({q,f,...meta,next:f?nextFor(f,asked):[]});if(st.log.length>6)st.log.shift();st.fresh=true;draw();say()};
+ box.addEventListener('click',e=>{const t=e.target;let b;
+  if(b=t.closest('[data-mode]')){st.mode=b.dataset.mode;draw();say();return}
+  if(b=t.closest('[data-gq]')){run(b.dataset.gq);return}
+  if(t.closest('.dagain')){say();return}
+  if(b=t.closest('.dread')){jumpPara=+b.dataset.para;deskReferrals++;return}
+  if(b=t.closest('.dsubs')){deskReferrals++;b.outerHTML=`<span class="dmeta" style="margin:0">Prototype: this opens the subscription flow, tagged as a referral from answer ${esc(b.dataset.src)}.</span>`;return}
+  if(b=t.closest('.dflag')){b.outerHTML='<span>Flagged for the desk’s review</span>';return}});
+ box.addEventListener('submit',e=>{e.preventDefault();const i=box.querySelector('.dform input');const v=i.value;i.value='';run(v)});
+ draw()}
+function desksView(sel){current=null;stopSpeech();document.body.classList.remove('home');document.querySelector('.moment').hidden=true;
+ const d=DESKS.find(x=>x.id===sel)||DESKS[0];
+ el('app').innerHTML=`<section class="desks"><button class="back" id="backBtn">← Edition</button><div class="sec">The desks</div><h1>Ask the people who wrote it</h1><p class="csub" style="max-width:62ch">Each desk answers its editors’ approved questions only, by text, voice or presence. Every answer cites the article and paragraph it came from and links back to it, so a desk can be deployed in any agent or site and still bring readers home.</p>
+ <div class="dgrid">${DESKS.map(x=>`<a class="dcard" href="#desk-${x.id}" aria-current="${x.id===d.id}">${avatar(x)}<span><b>${esc(x.name)}</b><small>${esc(x.covers)}</small><small class="dst">${x.stories.map(id=>esc(S.find(s=>s.id===id).head)).join(' · ')}</small></span></a>`).join('')}</div>
+ <div class="dsplit"><div id="deskBox"></div><aside class="box drules"><h4>How a desk answers</h4><ul><li><b>Approved FAQs only:</b> every answer is written and signed off by the desk’s editors before it can be served.</li><li><b>Matched, not generated:</b> a typed or spoken question is matched to the closest approved question. No match, no answer.</li><li><b>Always cited:</b> each answer names its article and paragraph, with a short excerpt.</li><li><b>Links back:</b> the full paragraph and article sit behind the subscription, so every answer deployed elsewhere is a route to a subscriber.</li><li><b>Ready for follow-ups:</b> every answer offers the editors’ approved next questions as one-tap replies, and short follow-ups such as “why?”, “tell me more” or “where’s that from?” are read in the context of the last answer. Asking a follow-up is now the top use of AI for news.</li><li><b>Flagged answers</b> go to the desk’s editor for review.</li></ul><p class="note" style="color:var(--muted)">Prototype: matching runs in your browser. In production, a model maps questions to the approved list and never writes the answer itself.</p></aside></div></section>`;
+ el('backBtn').onclick=()=>{location.hash=''};deskPanel(d,el('deskBox'),null);window.scrollTo(0,0)}
+function deskEntry(){return `<a class="feedrow" href="#desks"><span class="fthumbs">${DESKS.map(d=>`<i class="dthumb">${d.mark}</i>`).join('')}</span><span class="ftxt"><b>Ask the desks</b><small>Technology, Business and Economics, by text or voice</small></span><span class="fgo">${ic('play')}</span></a>`}
+
+/* ---------- theme toggle ---------- */
+{const root=document.documentElement;const btn=el('themeBtn');
+ const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>';
+ const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+ const cur=()=>root.dataset.rr==='dark'||root.dataset.rr==='light'?root.dataset.rr:root.dataset.theme==='dark'||root.dataset.theme==='light'?root.dataset.theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ try{const t=localStorage.getItem('rr-theme');if(t==='dark'||t==='light')root.dataset.rr=t}catch(e){}
+ const paint=()=>{if(!btn)return;const d=cur()==='dark';btn.innerHTML=(d?SUN:MOON)+`<span>${d?'Light':'Dark'}</span>`;btn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');btn.setAttribute('aria-pressed',String(d))};
+ if(btn)btn.onclick=()=>{const n=cur()==='dark'?'light':'dark';root.dataset.rr=n;try{localStorage.setItem('rr-theme',n)}catch(e){}paint()};
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint)}catch(e){}
+ const thObs=new MutationObserver(paint);thObs.observe(root,{attributes:true,attributeFilter:['data-theme']});
+ paint()}
+/* ---------- routing ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b||e.defaultPrevented)return;if(b.closest('.fbar'))return;const s=S.find(x=>x.id===b.dataset.open);if(!s)return;const f=b.dataset.f||leadFor(s);if(current&&current.id===s.id&&el('stage')){setFormat(f);return}location.hash=s.id+'-'+f});
+el('home').onclick=()=>{location.hash=''};
+function route(){stopSpeech();const h=location.hash.slice(1);if(h==='desks'||/^desk-(tech|biz|econ)$/.test(h)){desksView(h.slice(5));return}const m=h.match(/^([a-z]+)-([a-z]+)$/);const s=m&&S.find(x=>x.id===m[1]);if(s&&FNAME[m[2]]){if(current&&current.id===s.id&&el('stage')&&currentF!==m[2]){setFormat(m[2]);return}storyView(s,m[2])}else{current=null;front()}}
+window.addEventListener('hashchange',route);
+renderMoments();route();
+}
+</script>
+
+</body></html>
